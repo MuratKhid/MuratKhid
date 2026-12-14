@@ -103,11 +103,12 @@
     <nav class="rail__nav" id="railNav" aria-label="Sections">
       <a class="rail__link" href="#about"><i>01</i>About</a>
       <a class="rail__link" href="#m2physics"><i>02</i>M2Physics</a>
-      <a class="rail__link" href="coursework.html"><i>03</i>Coursework</a>
-      <a class="rail__link" href="#research"><i>04</i>Research</a>
-      <a class="rail__link" href="#projects"><i>05</i>Projects</a>
-      <a class="rail__link" href="#gallery"><i>06</i>Gallery</a>
-      <a class="rail__link" href="#resume"><i>07</i>Résumé</a>
+      <a class="rail__link" href="#rocket"><i>03</i>Rocket Design</a>
+      <a class="rail__link" href="coursework.html"><i>04</i>Coursework</a>
+      <a class="rail__link" href="#research"><i>05</i>Research</a>
+      <a class="rail__link" href="#projects"><i>06</i>Projects</a>
+      <a class="rail__link" href="#gallery"><i>07</i>Gallery</a>
+      <a class="rail__link" href="#resume"><i>08</i>Résumé</a>
     </nav>
     <div class="rail__foot">
       <a href="mailto:murat.khidoyatov@yale.edu">Email</a>
@@ -130,6 +131,7 @@
   <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <a href="#about">About</a>
     <a href="#m2physics">M2Physics</a>
+    <a href="#rocket">Rocket Design</a>
     <a href="coursework.html">Coursework</a>
     <a href="#research">Research</a>
     <a href="#projects">Projects</a>
@@ -466,10 +468,197 @@
     </div>
   </section>
 
+  <!-- PHYSICS AI FOR ROCKET DESIGN -->
+  <section class="section" id="rocket">
+    <div class="section__head">
+      <span class="section__index" aria-hidden="true">03</span>
+      <h2 class="section__title">Physics AI for Rocket Design</h2>
+    </div>
+
+    <div class="m2__lead rk__lead">
+      <div class="m2__pitch">
+        <p class="m2__kicker"><span class="tag tag--active">Research</span>Independent project · 2026</p>
+        <h3 class="m2__headline">A Starship-class re-entry, <em>simulated end to end.</em></h3>
+        <div class="m2__body">
+          <p>
+            From 120 km to splashdown, a stainless-steel ship falls belly-first
+            through plasma at Mach 27. I simulated what that does to the hull:
+            <strong>heat soaking through the heat-shield tiles, the steel bending
+            and ringing, the tank pressure that keeps it round</strong>, through
+            the landing flip and the slam into the sea.
+          </p>
+          <p>
+            On top of the full finite-element simulation sits a
+            <strong>physics AI model</strong> that reproduces a whole flight's
+            temperatures and stresses in seconds, so designs, trajectories and
+            failure cases can be explored at the speed of a sweep.
+          </p>
+        </div>
+        <div class="research__tech m2__tags">
+          <span>Re-entry heating</span><span>Thermal protection</span><span>Thermomechanics</span><span>Structural dynamics</span><span>Buckling</span><span>Plasticity</span><span>Physics AI</span>
+        </div>
+      </div>
+
+      <figure class="m2__fig">
+        <div class="m2__fig-head"><span>Fig. 008 — Flight 14 entry, whole ship</span><span id="rkMode">Exterior, glowing with heat</span></div>
+        <div class="m2__plot">
+          <canvas id="rkCanvas" role="img" aria-label="Rotatable 3-D view of the ship during entry, coloured by simulated temperature. Drag to rotate; use the time slider to move through the flight."></canvas>
+          <div class="m2__cbar" aria-hidden="true"><span id="rkCbTop">1950 K</span><i></i><span id="rkCbBot">250 K</span></div>
+          <p class="m2__nogl" id="rkMsg">Loading the simulation…</p>
+        </div>
+        <div class="m2__views" role="group" aria-label="Field shown">
+          <button type="button" class="m2__view rk__view is-on" data-view="ext">Exterior</button>
+          <button type="button" class="m2__view rk__view" data-view="surface">Surface temp.</button>
+          <button type="button" class="m2__view rk__view" data-view="steel">Steel temp.</button>
+          <button type="button" class="m2__view rk__view" data-view="stress">Stress</button>
+          <span class="rk__zoom">
+            <button type="button" class="m2__view" id="rkZoomIn" aria-label="Zoom in">+</button>
+            <button type="button" class="m2__view" id="rkZoomOut" aria-label="Zoom out">−</button>
+            <button type="button" class="m2__view" id="rkReset">Reset</button>
+          </span>
+        </div>
+        <div class="rk__time">
+          <button type="button" class="m2__view rk__play" id="rkPlay" aria-label="Play">Play</button>
+          <input type="range" id="rkT" min="0" max="1500" step="1" value="230" aria-label="Time after entry interface" />
+          <span class="rk__clock"><b id="rkClock">T+ 230 s</b><i id="rkPhase">Entry, belly first</i></span>
+        </div>
+        <div class="rk__hud">
+          <div><span>Altitude</span><strong id="rkAlt">—</strong></div>
+          <div><span>Speed</span><strong id="rkSpd">—</strong></div>
+          <div><span>Pitch above horizon</span><strong id="rkPitch">—</strong></div>
+          <div><span>Dynamic pressure</span><strong id="rkQ">—</strong></div>
+          <div><span>Deceleration</span><strong id="rkG">—</strong></div>
+          <div><span>Heat flux, belly</span><strong id="rkFlux">—</strong></div>
+          <div><span>Hottest tile</span><strong id="rkTile">—</strong></div>
+          <div><span>Steel under tiles</span><strong id="rkSteel">—</strong></div>
+          <div><span>Bare steel, leeward</span><strong id="rkBare">—</strong></div>
+          <div><span>Peak hull stress</span><strong id="rkVM">—</strong></div>
+        </div>
+        <figcaption>
+          The ship flies its simulated trajectory: belly-first at 60° to the flow,
+          then the flip, landing burn and splashdown. Airflow streaks scale with
+          dynamic pressure, and hot surfaces glow by their simulated temperature.
+          Hull stress comes from the cross-section model and is shown along the
+          barrel (nose, flaps and engines grey). Trajectory, heating and geometry
+          are reconstructed from public information; no flight telemetry is used.
+          Drag to rotate, shift-drag to pan, pinch or +/− to zoom.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="stats__grid m2__stats">
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num" data-count="1428">0</span><span class="stat__unit">K</span></span>
+        <span class="stat__label">Peak tile surface on the hull, 4 minutes after entry interface</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num" data-count="98">0</span><span class="stat__unit">%+</span></span>
+        <span class="stat__label">Physics AI temperature accuracy vs. finite elements, whole flight</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num" data-count="90">0</span><span class="stat__unit">%+</span></span>
+        <span class="stat__label">Physics AI stress accuracy vs. finite elements, whole flight</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num">10–20</span><span class="stat__unit">×</span></span>
+        <span class="stat__label">Faster than the finite-element run: seconds per flight on a laptop</span>
+      </div>
+    </div>
+
+    <h3 class="m2__subhead">The physics</h3>
+    <div class="m2__chain">
+      <article class="m2__phys">
+        <span class="m2__phys-i">01</span>
+        <h4>Trajectory &amp; heating</h4>
+        <p>Deorbit to splashdown through a standard atmosphere, flown belly-first at 60° angle of attack, with the plasma heating it brings to every point of the ship.</p>
+        <span class="m2__phys-tag">Flight</span>
+      </article>
+      <article class="m2__phys">
+        <span class="m2__phys-i">02</span>
+        <h4>Heat</h4>
+        <p>Heat through tiles and 4 mm steel, radiation to space, cryogenic propellant cooling the tank wall from inside, seawater after splashdown.</p>
+        <span class="m2__phys-tag">Thermal</span>
+      </article>
+      <article class="m2__phys">
+        <span class="m2__phys-i">03</span>
+        <h4>Structure</h4>
+        <p>Dynamic, coupled response of the hull: bowing, ringing, tank pressure, the flip and landing burn, the water slam, buckling and permanent plastic damage.</p>
+        <span class="m2__phys-tag">Mechanical</span>
+      </article>
+    </div>
+    <p class="m2__chain-note">Steel properties change from cryogenic temperatures to 1500 K, and every piece of the physics is checked against exact textbook solutions before it is trusted.</p>
+
+    <h3 class="m2__subhead">What the simulations showed</h3>
+    <div class="rk__findings">
+      <article class="rk__find rk__find--wide">
+        <span class="rk__find-i">Finding 01</span>
+        <h4>Centimetres of tile hold back a thousand kelvin</h4>
+        <p>Peak windward steel temperature through the entry, against tile thickness. The tiles conduct heat about 130× worse than steel, while the 4 mm steel carries the loads. The ship shown here has 30 mm (blue).</p>
+        <div class="rk__bars" role="img" aria-label="Peak steel temperature: no tile 1452 K, 10 mm 505 K, 20 mm 393 K, 30 mm 349 K, 45 mm 310 K, 60 mm 285 K">
+          <div class="rk__bar"><span>None</span><i style="--v:1452"></i><b>1452 K</b></div>
+          <div class="rk__bar"><span>10 mm</span><i style="--v:505"></i><b>505 K</b></div>
+          <div class="rk__bar"><span>20 mm</span><i style="--v:393"></i><b>393 K</b></div>
+          <div class="rk__bar is-base"><span>30 mm</span><i style="--v:349"></i><b>349 K</b></div>
+          <div class="rk__bar"><span>45 mm</span><i style="--v:310"></i><b>310 K</b></div>
+          <div class="rk__bar"><span>60 mm</span><i style="--v:285"></i><b>285 K</b></div>
+        </div>
+      </article>
+      <article class="rk__find">
+        <span class="rk__find-i">Finding 02</span>
+        <h4>The whole ship bows</h4>
+        <p>The windward belly runs hotter than the leeward side, so the 52 m ship bends like a bimetal strip: 156 MPa peak stress, mostly along its length.</p>
+      </article>
+      <article class="rk__find">
+        <span class="rk__find-i">Finding 03</span>
+        <h4>Tank pressure keeps it round</h4>
+        <p>Unpressurised, the hull section buckles. About 2.4–3 bar holds it, with the landing flip and floating afterwards as the hardest moments, not peak heating.</p>
+      </article>
+      <article class="rk__find">
+        <span class="rk__find-i">Finding 04</span>
+        <h4>The splashdown slam leaves a dent</h4>
+        <p>Tipping over into the sea at about 12 m/s yields the steel: 1.1% plastic strain and a 7.6 mm permanent dent in hardened steel, 31 mm in annealed.</p>
+      </article>
+      <article class="rk__find">
+        <span class="rk__find-i">Finding 05</span>
+        <h4>A lost tile at peak heating</h4>
+        <p>Bare steel meets the plasma and reaches about 1290 K, far past what it can carry, and the hull rings in its slow 8-second oval mode.</p>
+      </article>
+      <article class="rk__find">
+        <span class="rk__find-i">Finding 06</span>
+        <h4>When inertia matters</h4>
+        <p>Entry heating rises over ~100 s, slow enough that the hull follows it almost statically. Heat it 100× faster and stresses shift by 18%.</p>
+      </article>
+    </div>
+
+    <h3 class="m2__subhead">Model capability</h3>
+    <div class="m2__sheet">
+      <div class="m2__sheet-head"><span>Spec sheet</span><span>Rev. 2026.12</span></div>
+      <dl>
+        <div><dt>Scope</dt><dd>Whole re-entry, entry interface to afloat: heating, flip, landing burn, splashdown</dd></div>
+        <div><dt>Physics</dt><dd>Transient heat with radiation, coupled to dynamic structure; buckling and pressure stiffening; cyclic plasticity and permanent dents</dd></div>
+        <div><dt>Materials</dt><dd>Stainless steel from cryogenic temperatures to 1500 K; silica heat-shield tiles</dd></div>
+        <div><dt>Loads</dt><dd>Plasma heating, tank pressure, aerodynamic pressure, deceleration, thrust, water impact, cryogenic propellant</dd></div>
+        <div><dt>Verified against</dt><dd>Exact textbook solutions, the exact thermal-shock wave, ring-buckling and ring-vibration theory; buckling judged by NASA criteria</dd></div>
+        <div><dt>Physics AI</dt><dd>A whole flight in 4–10 s against ~100 s for finite elements on the same laptop; 98%+ temperature and 90%+ stress accuracy across seven hull designs</dd></div>
+      </dl>
+    </div>
+
+    <div class="publication m2__note">
+      <div class="publication__label">A note on this project</div>
+      <p class="publication__cite">
+        An independent research project on a Starship-class vehicle, <strong>not
+        affiliated with or endorsed by SpaceX</strong>. No flight telemetry is
+        public, so the trajectory, heating, tile layout and ship geometry are
+        reconstructions from public information with every assumption stated.
+        This page shows what the model does, not how it works.
+      </p>
+    </div>
+  </section>
+
   <!-- RESEARCH & PUBLICATIONS -->
   <section class="section" id="research">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">04</span>
+      <span class="section__index" aria-hidden="true">05</span>
       <h2 class="section__title">Research</h2>
     </div>
 
@@ -531,7 +720,7 @@
   <!-- PROJECTS -->
   <section class="section" id="projects">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">05</span>
+      <span class="section__index" aria-hidden="true">06</span>
       <h2 class="section__title">Projects</h2>
     </div>
 
@@ -669,7 +858,7 @@
   <!-- GALLERY -->
   <section class="section section--gallery" id="gallery">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">06</span>
+      <span class="section__index" aria-hidden="true">07</span>
       <h2 class="section__title">Gallery</h2>
     </div>
 
@@ -715,7 +904,7 @@
   <!-- RESUME -->
   <section class="section" id="resume">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">07</span>
+      <span class="section__index" aria-hidden="true">08</span>
       <h2 class="section__title">Résumé</h2>
     </div>
 
