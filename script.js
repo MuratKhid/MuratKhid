@@ -703,7 +703,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
   const items = document.querySelectorAll(
-    '.research__item, .prow, .resume__card, .stat, .publication, .about__figure, .about__card, .tblock'
+    '.research__item, .prow, .resume__card, .stat, .publication, .about__figure, .about__card, .tblock, .m2__fig, .m2__card, .m2__phys, .m2__sheet'
   );
   items.forEach(el => {
     el.style.opacity = '0';
@@ -720,6 +720,383 @@
     });
   }, { threshold: 0.1 });
   items.forEach(el => obs.observe(el));
+})();
+
+/* ── M2Physics · Fig. 007 — a chiplet package on a board, in 3-D ─────────
+   An illustration only. Temperature is a plain 2-D conduction sketch over
+   the board's footprint, −∇·(k∇T) + hT = q; the bending is a Poisson sketch
+   driven by it, −∇²w = T with w = 0 at the board edge. Both relax a few SOR
+   sweeps per frame, and the layer stack is drawn with WebGL in the hero's
+   colour map. It is a picture for the reader, not M2Physics.             */
+(function() {
+  const canvas = document.getElementById('m2Canvas');
+  if (!canvas) return;
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false }) ||
+             canvas.getContext('experimental-webgl');
+  function noGL() {
+    canvas.hidden = true;
+    const m = document.getElementById('m2NoGL');
+    if (m) m.hidden = false;
+  }
+  if (!gl) { noGL(); return; }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── geometry: world units, z up, heights exaggerated ──
+  const BOARD = [-1.4, -1.16, 1.4, 1.16];
+  const SUBS  = [-1.0, -0.8, 1.0, 0.8];
+  const INTP  = [-0.72, -0.5, 0.72, 0.5];
+  const DIES  = [[-0.64, -0.42, 0.08, 0.42], [0.16, -0.42, 0.64, 0.42]];
+  const HOT   = [[-0.34, 0.12], [0.4, -0.16]];
+  const MATS  = [[0.24, 0.44, 0.33], [0.58, 0.49, 0.32], [0.66, 0.68, 0.72],
+                 [0.27, 0.29, 0.35], [0.27, 0.29, 0.35], [0.80, 0.81, 0.83]];
+  const LAYERS = [
+    { r: BOARD,   z0: 0.00, z1: 0.09, m: 0 },
+    { r: SUBS,    z0: 0.15, z1: 0.24, m: 1 },
+    { r: INTP,    z0: 0.26, z1: 0.30, m: 2 },
+    { r: DIES[0], z0: 0.31, z1: 0.43, m: 3 },
+    { r: DIES[1], z0: 0.31, z1: 0.43, m: 4 }
+  ];
+  const NAMES = ['Board', 'Substrate', 'Interposer', 'Die 1', 'Die 2'];
+  const inR = (r, x, y) => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3];
+
+  // ── field grid over the board footprint (square cells) ──
+  const NX = 140, NY = 116, NN = NX * NY;
+  const DX = (BOARD[2] - BOARD[0]) / NX;
+  const T = new Float32Array(NN), Q = new Float32Array(NN), Wf = new Float32Array(NN);
+  const GX = new Float32Array(NN), GY = new Float32Array(NN);
+  const KE = new Float32Array(NN), KS = new Float32Array(NN), DIAG = new Float32Array(NN);
+  const region = new Uint8Array(NN);
+  const KR = [1.5, 2.5, 4, 9, 9], HR = [0.008, 0.014, 0.02, 0.06, 0.06];
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+    const x = BOARD[0] + (i + 0.5) * DX, y = BOARD[1] + (j + 0.5) * DX;
+    let rg = 0;
+    if (inR(SUBS, x, y)) rg = 1;
+    if (inR(INTP, x, y)) rg = 2;
+    if (inR(DIES[0], x, y)) rg = 3; else if (inR(DIES[1], x, y)) rg = 4;
+    region[j * NX + i] = rg;
+  }
+  const harm = (a, b) => 2 * a * b / (a + b);
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+    const n = j * NX + i, k = KR[region[n]];
+    KE[n] = i < NX - 1 ? harm(k, KR[region[n + 1]]) : 0;
+    KS[n] = j < NY - 1 ? harm(k, KR[region[n + NX]]) : 0;
+  }
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+    const n = j * NX + i;
+    DIAG[n] = KE[n] + KS[n] + (i > 0 ? KE[n - 1] : 0) + (j > 0 ? KS[n - NX] : 0) + HR[region[n]];
+  }
+
+  // each die: 55 % of its power spread evenly, 45 % in a Gaussian hotspot
+  const P = [90, 35], SIG = 0.07 / DX;
+  function buildSource() {
+    Q.fill(0);
+    for (let d = 0; d < 2; d++) {
+      const rg = d + 3;
+      const cx = (HOT[d][0] - BOARD[0]) / DX, cy = (HOT[d][1] - BOARD[1]) / DX;
+      let cells = 0, wsum = 0;
+      for (let n = 0; n < NN; n++) {
+        if (region[n] !== rg) continue;
+        const i = n % NX, j = (n - i) / NX, dx = i + 0.5 - cx, dy = j + 0.5 - cy;
+        GX[n] = Math.exp(-(dx * dx + dy * dy) / (2 * SIG * SIG));   // scratch
+        cells++; wsum += GX[n];
+      }
+      const uni = 0.55 * P[d] / cells, gs = 0.45 * P[d] / wsum;
+      for (let n = 0; n < NN; n++) if (region[n] === rg) Q[n] += uni + gs * GX[n];
+    }
+  }
+
+  function sweepHeat(iters) {
+    for (let it = 0; it < iters; it++) for (let c = 0; c < 2; c++) for (let j = 0; j < NY; j++) {
+      for (let i = (j + c) & 1; i < NX; i += 2) {
+        const n = j * NX + i;
+        let s = Q[n];
+        if (i < NX - 1) s += KE[n] * T[n + 1];
+        if (i > 0) s += KE[n - 1] * T[n - 1];
+        if (j < NY - 1) s += KS[n] * T[n + NX];
+        if (j > 0) s += KS[n - NX] * T[n - NX];
+        T[n] += 1.85 * (s / DIAG[n] - T[n]);
+      }
+    }
+  }
+
+  function sweepBend(iters) {   // −∇²w = T, w = 0 outside the board
+    const h2 = DX * DX;
+    for (let it = 0; it < iters; it++) for (let c = 0; c < 2; c++) for (let j = 0; j < NY; j++) {
+      for (let i = (j + c) & 1; i < NX; i += 2) {
+        const n = j * NX + i;
+        let s = T[n] * h2;
+        if (i < NX - 1) s += Wf[n + 1];
+        if (i > 0) s += Wf[n - 1];
+        if (j < NY - 1) s += Wf[n + NX];
+        if (j > 0) s += Wf[n - NX];
+        Wf[n] += 1.94 * (s / 4 - Wf[n]);
+      }
+    }
+  }
+
+  // ── mesh: per vertex x, y, base z, kind (0 top, 1 side), side normal, material ──
+  const desc = [];
+  function vtx(x, y, z, kind, nx, ny, m) { desc.push(x, y, z, kind, nx, ny, m); }
+  function quad(a, b, c, d) { [a, b, c, a, c, d].forEach(q => vtx.apply(null, q)); }
+  LAYERS.forEach(L => {
+    const [x0, y0, x1, y1] = L.r, m = L.m;
+    const nx = Math.max(2, Math.ceil((x1 - x0) / 0.05)), ny = Math.max(2, Math.ceil((y1 - y0) / 0.05));
+    const X = i => x0 + (x1 - x0) * i / nx, Y = j => y0 + (y1 - y0) * j / ny;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      quad([X(i), Y(j), L.z1, 0, 0, 0, m], [X(i + 1), Y(j), L.z1, 0, 0, 0, m],
+           [X(i + 1), Y(j + 1), L.z1, 0, 0, 0, m], [X(i), Y(j + 1), L.z1, 0, 0, 0, m]);
+    }
+    const wall = (xa, ya, xb, yb, nX, nY) =>
+      quad([xa, ya, L.z0, 1, nX, nY, m], [xb, yb, L.z0, 1, nX, nY, m],
+           [xb, yb, L.z1, 1, nX, nY, m], [xa, ya, L.z1, 1, nX, nY, m]);
+    for (let i = 0; i < nx; i++) { wall(X(i), y0, X(i + 1), y0, 0, -1); wall(X(i), y1, X(i + 1), y1, 0, 1); }
+    for (let j = 0; j < ny; j++) { wall(x0, Y(j), x0, Y(j + 1), -1, 0); wall(x1, Y(j), x1, Y(j + 1), 1, 0); }
+  });
+  // 400 solder joints between substrate and board, as octagonal columns
+  for (let bj = 0; bj < 20; bj++) for (let bi = 0; bi < 20; bi++) {
+    const cx = -0.9 + 1.8 * bi / 19, cy = -0.72 + 1.44 * bj / 19, r = 0.026;
+    for (let k = 0; k < 8; k++) {
+      const a0 = k * Math.PI / 4, a1 = (k + 1) * Math.PI / 4, am = (a0 + a1) / 2;
+      const p0 = [cx + r * Math.cos(a0), cy + r * Math.sin(a0)], p1 = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)];
+      const nX = Math.cos(am), nY = Math.sin(am);
+      quad([p0[0], p0[1], 0.09, 1, nX, nY, 5], [p1[0], p1[1], 0.09, 1, nX, nY, 5],
+           [p1[0], p1[1], 0.15, 1, nX, nY, 5], [p0[0], p0[1], 0.15, 1, nX, nY, 5]);
+    }
+  }
+  const NV = desc.length / 7;
+  const D = new Float32Array(desc);
+  desc.length = 0;
+  // bilinear sample position of every vertex on the field grid
+  const SI = new Int32Array(NV), SFX = new Float32Array(NV), SFY = new Float32Array(NV);
+  for (let v = 0; v < NV; v++) {
+    const gx = Math.max(0, Math.min(NX - 1.001, (D[v * 7] - BOARD[0]) / DX - 0.5));
+    const gy = Math.max(0, Math.min(NY - 1.001, (D[v * 7 + 1] - BOARD[1]) / DX - 0.5));
+    const i0 = Math.floor(gx), j0 = Math.floor(gy);
+    SI[v] = j0 * NX + i0; SFX[v] = gx - i0; SFY[v] = gy - j0;
+  }
+  const POS = new Float32Array(NV * 3), NOR = new Float32Array(NV * 3), COL = new Float32Array(NV * 3);
+
+  // colour map shared with the hero (Fig. 001)
+  const CMAP = [[0, 41, 98, 218], [0.239, 36, 146, 205], [0.435, 26, 166, 122],
+                [0.652, 196, 176, 44], [0.826, 232, 122, 32], [1, 226, 52, 44]];
+  const LUT = new Float32Array(256 * 3);
+  for (let q = 0; q < 256; q++) {
+    const t = q / 255;
+    let a = CMAP[0], b = CMAP[CMAP.length - 1];
+    for (let m = 0; m < CMAP.length - 1; m++) {
+      if (t >= CMAP[m][0] && t <= CMAP[m + 1][0]) { a = CMAP[m]; b = CMAP[m + 1]; break; }
+    }
+    const f = b[0] === a[0] ? 0 : (t - a[0]) / (b[0] - a[0]);
+    for (let ch = 0; ch < 3; ch++) LUT[q * 3 + ch] = (a[ch + 1] + (b[ch + 1] - a[ch + 1]) * f) / 255;
+  }
+
+  const TMAXK = 60, WTARGET = 0.28, WCOLOR = 0.4;
+  let SCALE = 1, WS = 1, ready = false, mode = 'temp';
+  const peakEl = document.getElementById('m2Peak'), whereEl = document.getElementById('m2Where');
+
+  function calibrate() {
+    buildSource();
+    sweepHeat(600);
+    let t0 = 0;
+    for (let n = 0; n < NN; n++) if (T[n] > t0) t0 = T[n];
+    SCALE = 52 / t0;
+    sweepBend(1200);
+    let w0 = 0;
+    for (let n = 0; n < NN; n++) if (Wf[n] > w0) w0 = Wf[n];
+    WS = WTARGET / w0;
+    ready = true;
+  }
+
+  function samp(F, v) {
+    const n = SI[v], fx = SFX[v], fy = SFY[v];
+    return (F[n] * (1 - fx) + F[n + 1] * fx) * (1 - fy) + (F[n + NX] * (1 - fx) + F[n + NX + 1] * fx) * fy;
+  }
+
+  function rebuild() {
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+      const n = j * NX + i;
+      const ip = i < NX - 1 ? n + 1 : n, im = i > 0 ? n - 1 : n;
+      const jp = j < NY - 1 ? n + NX : n, jm = j > 0 ? n - NX : n;
+      GX[n] = (Wf[ip] - Wf[im]) / (DX * (ip - im || 1));
+      GY[n] = (Wf[jp] - Wf[jm]) / (DX * ((jp - jm) / NX || 1));
+    }
+    const def = mode === 'geo' ? 0 : WS;
+    let pk = 0, pn = 0;
+    for (let n = 0; n < NN; n++) if (T[n] > pk) { pk = T[n]; pn = n; }
+    for (let v = 0; v < NV; v++) {
+      const o = v * 7, kind = D[o + 3], m = D[o + 6];
+      const w = samp(Wf, v);
+      POS[v * 3] = D[o]; POS[v * 3 + 1] = D[o + 1]; POS[v * 3 + 2] = D[o + 2] + w * def;
+      if (kind === 0) {
+        const nx = -samp(GX, v) * def, ny = -samp(GY, v) * def, l = Math.hypot(nx, ny, 1);
+        NOR[v * 3] = nx / l; NOR[v * 3 + 1] = ny / l; NOR[v * 3 + 2] = 1 / l;
+      } else {
+        NOR[v * 3] = D[o + 4]; NOR[v * 3 + 1] = D[o + 5]; NOR[v * 3 + 2] = 0;
+      }
+      let q = -1;
+      if (mode === 'temp') q = Math.round(samp(T, v) * SCALE / TMAXK * 255);
+      else if (mode === 'warp') q = Math.round(w * WS / WCOLOR * 255);
+      if (q < 0 && mode === 'geo') {
+        COL[v * 3] = MATS[m][0]; COL[v * 3 + 1] = MATS[m][1]; COL[v * 3 + 2] = MATS[m][2];
+      } else {
+        q = Math.max(0, Math.min(255, q)) * 3;
+        COL[v * 3] = LUT[q]; COL[v * 3 + 1] = LUT[q + 1]; COL[v * 3 + 2] = LUT[q + 2];
+      }
+    }
+    upload();
+    if (peakEl) peakEl.textContent = (pk * SCALE).toFixed(1) + ' K';
+    if (whereEl) whereEl.textContent = NAMES[region[pn]];
+  }
+
+  // ── WebGL ──
+  const VS = 'attribute vec3 p; attribute vec3 n; attribute vec3 c; uniform mat4 mvp;' +
+    'varying vec3 vc; varying vec3 vn;' +
+    'void main() { gl_Position = mvp * vec4(p, 1.0); vc = c; vn = n; }';
+  const FS = 'precision mediump float; varying vec3 vc; varying vec3 vn;' +
+    'void main() { vec3 l = normalize(vec3(0.35, -0.55, 0.8)); vec3 nn = normalize(vn);' +
+    ' float d = max(dot(nn, l), 0.0); float f = 0.5 + 0.5 * max(dot(nn, normalize(vec3(-0.6, 0.4, 0.3))), 0.0);' +
+    ' gl_FragColor = vec4(vc * (0.42 + 0.5 * d + 0.12 * f), 1.0); }';
+  function shader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+  }
+  const vs = shader(gl.VERTEX_SHADER, VS), fs = shader(gl.FRAGMENT_SHADER, FS);
+  const prog = gl.createProgram();
+  if (!vs || !fs) { noGL(); return; }
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { noGL(); return; }
+  gl.useProgram(prog);
+  const uMVP = gl.getUniformLocation(prog, 'mvp');
+  const bufs = [['p', POS], ['n', NOR], ['c', COL]].map(([name, arr]) => {
+    const b = gl.createBuffer(), loc = gl.getAttribLocation(prog, name);
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, arr.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+    return [b, arr];
+  });
+  function upload() {
+    bufs.forEach(([b, arr]) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, arr); });
+  }
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(0, 0, 0, 0);
+
+  // column-major 4×4 helpers
+  function persp(fov, asp, nr, fr) {
+    const f = 1 / Math.tan(fov / 2), r = 1 / (nr - fr);
+    return [f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (fr + nr) * r, -1, 0, 0, 2 * fr * nr * r, 0];
+  }
+  function lookAt(e, t, u) {
+    let z = [e[0] - t[0], e[1] - t[1], e[2] - t[2]], l = Math.hypot(z[0], z[1], z[2]);
+    z = z.map(a => a / l);
+    let x = [u[1] * z[2] - u[2] * z[1], u[2] * z[0] - u[0] * z[2], u[0] * z[1] - u[1] * z[0]];
+    l = Math.hypot(x[0], x[1], x[2]); x = x.map(a => a / l);
+    const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+    const d = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -d(x, e), -d(y, e), -d(z, e), 1];
+  }
+  function mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+      let s = 0;
+      for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+      o[c * 4 + r] = s;
+    }
+    return o;
+  }
+
+  let yaw = -2.2, pitch = 0.5, W = 0, H = 0;
+  function resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    kick();
+  }
+  function render() {
+    if (!W || !H) return;
+    const dist = 3.85, t = [0, 0, 0.18];
+    const eye = [t[0] + dist * Math.cos(pitch) * Math.cos(yaw), t[1] + dist * Math.cos(pitch) * Math.sin(yaw),
+                 t[2] + dist * Math.sin(pitch)];
+    gl.uniformMatrix4fv(uMVP, false, mul(persp(0.62, W / H, 0.1, 50), lookAt(eye, t, [0, 0, 1])));
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, NV);
+  }
+
+  // ── interaction ──
+  let dragging = false, touched = false, lx = 0, ly = 0, dirty = true, settle = 0, visible = false, raf = 0;
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; touched = true; lx = e.clientX; ly = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add('is-dragging');
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    yaw -= (e.clientX - lx) * 0.008;
+    pitch = Math.max(0.12, Math.min(1.4, pitch + (e.clientY - ly) * 0.006));
+    lx = e.clientX; ly = e.clientY;
+    kick();
+  });
+  function release() { dragging = false; canvas.classList.remove('is-dragging'); }
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+
+  [['m2P1', 'm2P1v', 0], ['m2P2', 'm2P2v', 1]].forEach(([id, vid, d]) => {
+    const input = document.getElementById(id), out = document.getElementById(vid);
+    if (!input) return;
+    P[d] = +input.value;
+    input.addEventListener('input', () => {
+      P[d] = +input.value;
+      if (out) out.textContent = input.value + ' W';
+      dirty = true; kick();
+    });
+  });
+
+  const MODE_TEXT = { geo: 'Geometry', temp: 'Temperature rise', warp: 'Deformation, exaggerated' };
+  const modeEl = document.getElementById('m2Mode');
+  const cbTop = document.getElementById('m2CbTop'), cbBot = document.getElementById('m2CbBot');
+  const cbar = cbTop ? cbTop.parentNode : null;
+  document.querySelectorAll('.m2__view').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.classList.contains('is-on') ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      mode = btn.dataset.view;
+      document.querySelectorAll('.m2__view').forEach(b => {
+        b.classList.toggle('is-on', b === btn);
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      if (modeEl) modeEl.textContent = MODE_TEXT[mode];
+      if (cbar) cbar.style.visibility = mode === 'geo' ? 'hidden' : 'visible';
+      if (cbTop) cbTop.textContent = mode === 'warp' ? 'max' : TMAXK + ' K';
+      if (cbBot) cbBot.textContent = mode === 'warp' ? '0' : '0 K';
+      if (ready) rebuild();
+      kick();
+    });
+  });
+
+  const spinning = () => !touched && !reduce;
+  function frame() {
+    raf = 0;
+    if (!visible) return;
+    if (!ready) { calibrate(); rebuild(); }
+    if (dirty) { buildSource(); dirty = false; settle = 40; }
+    if (settle > 0) { sweepHeat(10); sweepBend(30); settle--; rebuild(); }
+    if (spinning()) yaw += 0.0025;
+    render();
+    if (settle > 0 || spinning()) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (visible) kick();
+    }, { rootMargin: '120px 0px' }).observe(canvas);
+  } else {
+    visible = true;
+  }
+  window.addEventListener('resize', resize);
+  resize();
 })();
 
 /* Horizontal-scroll-on-vertical-scroll gallery

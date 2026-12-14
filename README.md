@@ -8,6 +8,7 @@ I work at the intersection of physics-based modeling, machine learning, and hard
 
 ### What I'm working on
 
+- **M2Physics** — co-founder. Simulation software that gives hardware teams temperature, warpage and stress for chip packages, circuit boards and battery packs, checked against full finite-element analysis and running on their own machines.
 - **Physics-Informed Neural Networks** — dual-network architecture in JAX/PyTorch that enforces continuum mechanics PDEs as soft constraints, benchmarked against COMSOL/ABAQUS. Paper pending submission.
 - **Mars Rover Life-Detection System** — leading mechanism design for Yale Robotics: custom linear actuators, 4-DoF arm with a Python FK/IK simulator, and a custom-built spectrometer for on-board soil analysis.
 - **Pediatric Prosthetics** — led a 7-person team at Yale AID to design and deliver a custom passive arm to a 5-year-old patient, in collaboration with Yale New Haven Hospital.

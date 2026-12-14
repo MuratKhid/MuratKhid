@@ -674,6 +674,9 @@ a:focus-visible, button:focus-visible {
   padding: 0 0.08em;
 }
 
+a.hl { text-decoration: none; transition: color 0.2s ease; }
+a.hl:hover { color: var(--accent); }
+
 .about__side {
   display: flex;
   flex-direction: column;
@@ -1699,6 +1702,485 @@ a:focus-visible, button:focus-visible {
   .arm-demo__sliders { grid-template-columns: 1fr; }
   .arm-demo__toprow { flex-direction: column; align-items: flex-start; }
 }
+
+/* ── M2Physics showcase ──────────────────────────────────────────────────── */
+
+.m2__lead {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .m2__lead { grid-template-columns: 1fr; }
+}
+
+.m2__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 1.6rem;
+}
+
+.m2__headline {
+  font-family: var(--font-display);
+  font-weight: 340;
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+
+.m2__headline em { font-style: italic; color: var(--accent); }
+
+.m2__body p {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 56ch;
+  margin-bottom: 1.05em;
+}
+
+.m2__body strong { color: var(--text); font-weight: 500; }
+
+.m2__tags { margin-top: 1.6rem; }
+
+/* Fig. 007 — interactive heat sketch */
+.m2__fig {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+}
+
+.m2__fig-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0.7rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.m2__fig-head span:last-child { color: var(--text-muted); }
+
+.m2__plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.9rem;
+  padding: 1.2rem 1.2rem 1rem;
+}
+
+#m2Canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  border: 1px solid var(--border-strong);
+  background:
+    linear-gradient(rgba(var(--line-rgb), 0.05) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(var(--line-rgb), 0.05) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--bg);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#m2Canvas.is-dragging { cursor: grabbing; }
+#m2Canvas[hidden], .m2__nogl[hidden] { display: none; }
+
+.m2__cbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.m2__cbar i {
+  flex: 1;
+  width: 10px;
+  border: 1px solid var(--border-strong);
+  /* same speed/temperature map as the hero (Fig. 001) */
+  background: linear-gradient(to top,
+    rgb(41, 98, 218) 0%, rgb(36, 146, 205) 23.9%, rgb(26, 166, 122) 43.5%,
+    rgb(196, 176, 44) 65.2%, rgb(232, 122, 32) 82.6%, rgb(226, 52, 44) 100%);
+}
+
+.m2__ctrl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.8rem;
+  padding: 0 1.2rem 1.1rem;
+}
+
+@media (max-width: 480px) {
+  .m2__ctrl { grid-template-columns: 1fr; }
+}
+
+.m2__read {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border);
+}
+
+.m2__read span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.m2__read strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.2rem;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.m2__fig figcaption {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  padding: 0.8rem 1.2rem 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.m2__nogl {
+  position: absolute;
+  inset: 1.2rem 3.4rem 1rem 1.2rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 1rem;
+}
+
+.m2__views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.2rem 1.1rem;
+}
+
+.m2__view {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 0.45em 0.9em;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.m2__view:hover { color: var(--accent); border-color: var(--accent); }
+
+.m2__view.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.m2__hint {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* the physics — four coupled stages */
+.m2__chain {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 860px) {
+  .m2__chain { grid-template-columns: 1fr; }
+}
+
+.m2__phys {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--accent);
+}
+
+/* arrow to the next stage */
+.m2__phys:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: -0.78em;
+  right: -1.4rem;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  background: var(--bg);
+  padding: 0 0.15em;
+}
+
+@media (max-width: 860px) {
+  .m2__phys::after { display: none; }
+}
+
+.m2__phys-i {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.m2__phys h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  letter-spacing: -0.015em;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.m2__phys p {
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 0.9rem;
+}
+
+.m2__phys-tag {
+  margin-top: auto;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 0.3em 0.8em;
+}
+
+.m2__chain-note {
+  margin-top: 1.8rem;
+  max-width: 70ch;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+/* capability spec sheet */
+.m2__sheet {
+  margin-top: 1.4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+}
+
+.m2__sheet-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0.7rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.m2__sheet-head span:last-child { color: var(--text-muted); }
+
+.m2__sheet dl { padding: 0.3rem 1.4rem 0.5rem; }
+
+.m2__sheet dl > div {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.m2__sheet dl > div:last-child { border-bottom: 0; }
+
+@media (max-width: 640px) {
+  .m2__sheet dl > div { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.m2__sheet dt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-top: 0.25em;
+}
+
+.m2__sheet dd { color: var(--text); font-size: 14.5px; line-height: 1.6; }
+
+/* stats + domain sheets */
+.m2__stats { margin: clamp(3.5rem, 7vw, 5.5rem) 0; }
+
+.m2__domains {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+@media (max-width: 980px) {
+  .m2__domains { grid-template-columns: 1fr; max-width: 560px; }
+}
+
+.m2__card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.m2__card:hover {
+  border-color: var(--accent);
+  box-shadow: 4px 4px 0 var(--accent-soft);
+}
+
+.m2__card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0.7rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.m2__card-head span:last-child { color: var(--text-muted); letter-spacing: 0.08em; }
+
+.m2__glyph {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 1.4rem 1.4rem 0.6rem;
+}
+
+.m2__glyph .g-line,
+.m2__glyph .g-line * {
+  fill: none;
+  stroke: var(--text-dim);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.m2__glyph .g-hot {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.m2__glyph .g-accent {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.m2__card h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  padding: 0.6rem 1.4rem 0.4rem;
+}
+
+.m2__card > p {
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 0 1.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.m2__spec {
+  margin-top: auto;
+  padding: 0.2rem 1.4rem 1.2rem;
+}
+
+.m2__spec dt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border);
+}
+
+.m2__spec dd {
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.6;
+  padding: 0.25rem 0 0.7rem;
+}
+
+.m2__spec dd:last-child { padding-bottom: 0; }
+
+/* build log + closing note */
+.m2__subhead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: clamp(3.5rem, 7vw, 5rem) 0 0.4rem;
+}
+
+.m2__subhead::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.m2__note .publication__cite { max-width: none; }
+
+.m2__cta { margin-left: 0.4em; white-space: nowrap; }
 
 /* ── Reduced motion ──────────────────────────────────────────────────────── */
 

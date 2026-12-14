@@ -102,11 +102,12 @@
     <a href="#" class="rail__brand">Murat<br />Khidoyatov<span>.</span></a>
     <nav class="rail__nav" id="railNav" aria-label="Sections">
       <a class="rail__link" href="#about"><i>01</i>About</a>
-      <a class="rail__link" href="coursework.html"><i>02</i>Coursework</a>
-      <a class="rail__link" href="#research"><i>03</i>Research</a>
-      <a class="rail__link" href="#projects"><i>04</i>Projects</a>
-      <a class="rail__link" href="#gallery"><i>05</i>Gallery</a>
-      <a class="rail__link" href="#resume"><i>06</i>Résumé</a>
+      <a class="rail__link" href="#m2physics"><i>02</i>M2Physics</a>
+      <a class="rail__link" href="coursework.html"><i>03</i>Coursework</a>
+      <a class="rail__link" href="#research"><i>04</i>Research</a>
+      <a class="rail__link" href="#projects"><i>05</i>Projects</a>
+      <a class="rail__link" href="#gallery"><i>06</i>Gallery</a>
+      <a class="rail__link" href="#resume"><i>07</i>Résumé</a>
     </nav>
     <div class="rail__foot">
       <a href="mailto:murat.khidoyatov@yale.edu">Email</a>
@@ -128,6 +129,7 @@
   <!-- Mobile menu -->
   <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <a href="#about">About</a>
+    <a href="#m2physics">M2Physics</a>
     <a href="coursework.html">Coursework</a>
     <a href="#research">Research</a>
     <a href="#projects">Projects</a>
@@ -231,6 +233,8 @@
           materials and accelerate their training on
           <span class="hl">NVIDIA L4 / A100 GPUs</span>. Last summer I built ML-driven
           alloy optimization pipelines at <span class="hl">Oak Ridge National Lab</span>.
+          I also co-founded <a class="hl" href="#m2physics">M2Physics</a>, building
+          simulation software for chip packages, circuit boards and battery packs.
         </p>
         <p>
           Outside the lab, I lead the Yale Undergraduate Robotics team, where we're
@@ -267,10 +271,205 @@
     </div>
   </section>
 
+  <!-- M2PHYSICS -->
+  <section class="section" id="m2physics">
+    <div class="section__head">
+      <span class="section__index" aria-hidden="true">02</span>
+      <h2 class="section__title">M2Physics</h2>
+    </div>
+
+    <div class="m2__lead">
+      <div class="m2__pitch">
+        <p class="m2__kicker"><span class="tag tag--active">Venture</span>Co-founder · 2026 — Present</p>
+        <h3 class="m2__headline">Physics-consistent simulation, <em>in seconds.</em></h3>
+        <div class="m2__body">
+          <p>
+            Every new chip package, circuit board and battery pack has to be
+            checked for <strong>heat, warpage and stress</strong> before it is
+            built. Today that means hours of setup and solving per design,
+            usually by a specialist analyst, so most design ideas never get
+            simulated at all.
+          </p>
+          <p>
+            M2Physics is the simulation engine I'm building to change that.
+            An engineer describes a design and gets the full thermal and
+            mechanical picture back while they are still designing,
+            <strong>checked against full finite-element analysis</strong>,
+            and running on their own machines, so designs never leave the building.
+          </p>
+        </div>
+        <div class="research__tech m2__tags">
+          <span>Advanced packaging</span><span>Circuit boards</span><span>Battery packs</span><span>Heat transfer</span><span>Warpage</span><span>Stress</span><span>Thermomechanics</span>
+        </div>
+      </div>
+
+      <figure class="m2__fig">
+        <div class="m2__fig-head"><span>Fig. 007 — Chiplet package on a board, 3-D</span><span id="m2Mode">Temperature rise</span></div>
+        <div class="m2__plot">
+          <canvas id="m2Canvas" role="img" aria-label="Rotatable 3-D sketch of a two-die chip package on a circuit board, coloured by temperature rise or deformation. Drag to rotate."></canvas>
+          <div class="m2__cbar" aria-hidden="true"><span id="m2CbTop">60 K</span><i></i><span id="m2CbBot">0 K</span></div>
+          <p class="m2__nogl" id="m2NoGL" hidden>This 3-D view needs WebGL, which this browser has turned off.</p>
+        </div>
+        <div class="m2__views" role="group" aria-label="Field shown">
+          <button type="button" class="m2__view" data-view="geo">Geometry</button>
+          <button type="button" class="m2__view is-on" data-view="temp">Temperature</button>
+          <button type="button" class="m2__view" data-view="warp">Deformation</button>
+          <span class="m2__hint">Drag to rotate</span>
+        </div>
+        <div class="m2__ctrl">
+          <div class="arm-demo__slider-row">
+            <label for="m2P1">Die 1 power <span id="m2P1v">90 W</span></label>
+            <input type="range" id="m2P1" min="10" max="150" step="1" value="90" />
+          </div>
+          <div class="arm-demo__slider-row">
+            <label for="m2P2">Die 2 power <span id="m2P2v">35 W</span></label>
+            <input type="range" id="m2P2" min="5" max="80" step="1" value="35" />
+          </div>
+          <div class="m2__read"><span>Peak rise</span><strong id="m2Peak">—</strong></div>
+          <div class="m2__read"><span>Hottest part</span><strong id="m2Where">—</strong></div>
+        </div>
+        <figcaption>
+          Two dies on an interposer, a substrate, 400 solder joints and the board,
+          with height and deformation exaggerated. A simplified sketch computed
+          live in your browser for illustration; it is not M2Physics output.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="stats__grid m2__stats">
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num" data-count="3">0</span></span>
+        <span class="stat__label">Hardware domains: chip packages, boards, battery packs</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num" data-count="3">0</span></span>
+        <span class="stat__label">Coupled physics: heat, deformation and stress</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num" data-count="90">0</span><span class="stat__unit">%+</span></span>
+        <span class="stat__label">Average accuracy vs. full finite-element analysis</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num" data-count="400">0</span></span>
+        <span class="stat__label">Solder joints resolved one by one in every package</span>
+      </div>
+    </div>
+
+    <h3 class="m2__subhead">The physics</h3>
+    <div class="m2__chain">
+      <article class="m2__phys">
+        <span class="m2__phys-i">01</span>
+        <h4>Heat</h4>
+        <p>Steady and transient conduction through every layer: chip power maps and hotspots that change over time, heat from battery cells as they charge and discharge, thin bond and interface layers, convection and coolant.</p>
+        <span class="m2__phys-tag">All products</span>
+      </article>
+      <article class="m2__phys">
+        <span class="m2__phys-i">02</span>
+        <h4>Deformation</h4>
+        <p>Silicon, copper, laminate, solder, cell cans and potting all expand by different amounts. The mismatch bends packages, boards and battery packs; M2Physics returns the warpage, peak to valley.</p>
+        <span class="m2__phys-tag">All products</span>
+      </article>
+      <article class="m2__phys">
+        <span class="m2__phys-i">03</span>
+        <h4>Stress</h4>
+        <p>Stress in every layer, down to each individual solder joint, plus potting and can stress around battery cells: the numbers that decide reliability.</p>
+        <span class="m2__phys-tag">All products</span>
+      </article>
+    </div>
+    <p class="m2__chain-note">Each stage feeds the next. For battery packs, we used this to simulate how cells heat up and deform under different charging conditions: fast charge, interrupted and uneven charging, and charge–discharge cycles.</p>
+
+    <h3 class="m2__subhead">Where it runs today</h3>
+    <div class="m2__domains">
+      <article class="m2__card">
+        <div class="m2__card-head"><span>Sheet A</span><span>Thermal · Mechanical</span></div>
+        <svg class="m2__glyph" viewBox="0 0 240 96" aria-hidden="true">
+          <path class="g-line" d="M22 56 V16 H218 V56" />
+          <rect class="g-hot" x="56" y="30" width="74" height="13" />
+          <rect class="g-hot" x="138" y="30" width="46" height="13" />
+          <rect class="g-line" x="48" y="44" width="144" height="7" />
+          <rect class="g-line" x="16" y="56" width="208" height="9" />
+          <g class="g-line">
+            <circle cx="30" cy="70" r="3.2" /><circle cx="44" cy="70" r="3.2" /><circle cx="58" cy="70" r="3.2" /><circle cx="72" cy="70" r="3.2" /><circle cx="86" cy="70" r="3.2" /><circle cx="100" cy="70" r="3.2" /><circle cx="114" cy="70" r="3.2" /><circle cx="128" cy="70" r="3.2" /><circle cx="142" cy="70" r="3.2" /><circle cx="156" cy="70" r="3.2" /><circle cx="170" cy="70" r="3.2" /><circle cx="184" cy="70" r="3.2" /><circle cx="198" cy="70" r="3.2" /><circle cx="212" cy="70" r="3.2" />
+          </g>
+          <rect class="g-line" x="6" y="74" width="228" height="12" />
+        </svg>
+        <h4>Chiplet packages</h4>
+        <p>2.5-D packages from heat spreader to board: two dies on an interposer, the substrate, and every solder joint underneath.</p>
+        <dl class="m2__spec">
+          <dt>You change</dt><dd>Any hotspot layout on each die; steady or transient power</dd>
+          <dt>You get</dt><dd>Die temperatures, package and board warpage, stress in every layer down to each joint</dd>
+        </dl>
+      </article>
+
+      <article class="m2__card">
+        <div class="m2__card-head"><span>Sheet B</span><span>Thermal · Mechanical</span></div>
+        <svg class="m2__glyph" viewBox="0 0 240 96" aria-hidden="true">
+          <rect class="g-line" x="8" y="8" width="224" height="80" rx="3" />
+          <circle class="g-line" cx="18" cy="18" r="3" /><circle class="g-line" cx="222" cy="18" r="3" /><circle class="g-line" cx="18" cy="78" r="3" /><circle class="g-line" cx="222" cy="78" r="3" />
+          <rect class="g-line" x="34" y="20" width="78" height="56" />
+          <rect class="g-hot" x="58" y="36" width="30" height="24" />
+          <rect class="g-line" x="124" y="20" width="16" height="12" /><rect class="g-line" x="146" y="20" width="16" height="12" /><rect class="g-line" x="168" y="20" width="16" height="12" />
+          <rect class="g-line" x="124" y="40" width="10" height="8" /><rect class="g-line" x="140" y="40" width="10" height="8" /><rect class="g-line" x="156" y="40" width="10" height="8" />
+          <rect class="g-line" x="124" y="58" width="96" height="16" />
+          <path class="g-line" d="M196 24 h22 M196 30 h22 M196 36 h22 M196 42 h22" />
+        </svg>
+        <h4>Circuit boards</h4>
+        <p>Full board assemblies (compute module, processor, regulators, M.2 cards) under real power histories.</p>
+        <dl class="m2__spec">
+          <dt>You change</dt><dd>Move, add or remove parts; power traces minutes long</dd>
+          <dt>You get</dt><dd>Hottest components, board warpage over time, side-by-side what-ifs</dd>
+        </dl>
+      </article>
+
+      <article class="m2__card">
+        <div class="m2__card-head"><span>Sheet C</span><span>Thermal · Mechanical</span></div>
+        <svg class="m2__glyph" viewBox="0 0 240 96" aria-hidden="true">
+          <rect class="g-line" x="6" y="6" width="228" height="84" rx="3" />
+          <g class="g-line">
+            <circle cx="26" cy="28" r="14" /><circle cx="58" cy="28" r="14" /><circle cx="90" cy="28" r="14" /><circle cx="154" cy="28" r="14" /><circle cx="186" cy="28" r="14" /><circle cx="218" cy="28" r="12" />
+            <circle cx="42" cy="68" r="14" /><circle cx="74" cy="68" r="14" /><circle cx="106" cy="68" r="14" /><circle cx="138" cy="68" r="14" /><circle cx="170" cy="68" r="14" /><circle cx="202" cy="68" r="14" />
+          </g>
+          <circle class="g-hot" cx="122" cy="28" r="14" />
+          <path class="g-accent" d="M10 48 C 18 40, 34 40, 42 48 S 66 56, 74 48 S 98 40, 106 48 S 130 56, 138 48 S 162 40, 170 48 S 194 56, 202 48 S 226 40, 230 46" />
+        </svg>
+        <h4>Battery packs</h4>
+        <p>A 4680-format structural pack. We simulated its thermomechanical behaviour, how the cells heat up and how the pack deforms, under different charging conditions.</p>
+        <dl class="m2__spec">
+          <dt>You change</dt><dd>Fast charge, interrupted or uneven charging, charge–discharge cycles; 1 to 75-cell blocks</dd>
+          <dt>You get</dt><dd>Cell temperatures, deformation of cells and pack, potting and can stress</dd>
+        </dl>
+      </article>
+    </div>
+
+    <h3 class="m2__subhead">Model capability</h3>
+    <div class="m2__sheet">
+      <div class="m2__sheet-head"><span>Spec sheet</span><span>Rev. 2026.12</span></div>
+      <dl>
+        <div><dt>Analyses</dt><dd>Steady state and transient; arbitrary chip power histories; battery charging scenarios: fast charge, interrupted or uneven charging, charge–discharge cycles</dd></div>
+        <div><dt>Geometry</dt><dd>2.5-D chiplet packages, populated circuit boards, cylindrical-cell battery blocks</dd></div>
+        <div><dt>Inputs</dt><dd>Power maps and hotspots, part placement, layer thicknesses and materials, charge current, cooling</dd></div>
+        <div><dt>Outputs</dt><dd>Full 3-D fields of temperature, displacement and stress; warpage; per-joint stress; cell temperatures and pack deformation</dd></div>
+        <div><dt>Accuracy</dt><dd>90%+ average against fine-mesh finite-element analysis, across temperature, deformation and stress</dd></div>
+        <div><dt>Setup</dt><dd>New geometries go straight in, with no hand-built models and no manual setup</dd></div>
+        <div><dt>Runs on</dt><dd>The engineer's own workstation or laptop, on-premise; designs never leave the building</dd></div>
+      </dl>
+    </div>
+
+    <div class="publication m2__note">
+      <div class="publication__label">A note on this page</div>
+      <p class="publication__cite">
+        M2Physics' methods are proprietary, so this page shows <strong>what it
+        does, not how</strong>. If you design chips, boards or battery packs and
+        want to see it on your own design, I'd love to hear from you.
+        <a class="prow__link m2__cta" href="mailto:murat.khidoyatov@yale.edu?subject=M2Physics">Get in touch</a>
+      </p>
+    </div>
+  </section>
+
   <!-- RESEARCH & PUBLICATIONS -->
   <section class="section" id="research">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">03</span>
+      <span class="section__index" aria-hidden="true">04</span>
       <h2 class="section__title">Research</h2>
     </div>
 
@@ -332,7 +531,7 @@
   <!-- PROJECTS -->
   <section class="section" id="projects">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">04</span>
+      <span class="section__index" aria-hidden="true">05</span>
       <h2 class="section__title">Projects</h2>
     </div>
 
@@ -470,7 +669,7 @@
   <!-- GALLERY -->
   <section class="section section--gallery" id="gallery">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">05</span>
+      <span class="section__index" aria-hidden="true">06</span>
       <h2 class="section__title">Gallery</h2>
     </div>
 
@@ -516,7 +715,7 @@
   <!-- RESUME -->
   <section class="section" id="resume">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">06</span>
+      <span class="section__index" aria-hidden="true">07</span>
       <h2 class="section__title">Résumé</h2>
     </div>
 
@@ -559,7 +758,7 @@
       </div>
       <div class="tblock__cell">
         <span class="tblock__k">Date</span>
-        <span class="tblock__v">2026.07</span>
+        <span class="tblock__v">2026.12</span>
       </div>
       <div class="tblock__cell">
         <span class="tblock__k">Scale</span>

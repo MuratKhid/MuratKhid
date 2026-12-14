@@ -6,7 +6,7 @@ Murat is an undergraduate at Yale University studying mechanical engineering. He
 
 ## Pages
 
-- [Home](https://muratkhid.github.io/MuratKhid/): Main portfolio — about, research (PINNs for hyperelastic mechanics; ML-driven alloy design at ORNL), six project summaries, gallery, and resume downloads.
+- [Home](https://muratkhid.github.io/MuratKhid/): Main portfolio — about, M2Physics (co-founded simulation venture for chip packages, circuit boards and battery packs: temperature, warpage and stress; methods not disclosed), research (PINNs for hyperelastic mechanics; ML-driven alloy design at ORNL), six project summaries, gallery, and resume downloads.
 - [Mars Rover Life-Detection System](https://muratkhid.github.io/MuratKhid/projects/mars-rover.html): Lead engineer for Yale Undergraduate Robotics — 4-DoF robotic arm with an interactive FK/IK simulator, 50N linear actuator deployment mechanism validated to a 2.0x safety factor via FEA.
 - [Pediatric Prosthetic Limb](https://muratkhid.github.io/MuratKhid/projects/prosthetics.html): Led a 7-member Yale AID team to design and deliver a custom passive prosthetic arm to a 5-year-old patient; $5,000+ funding secured, SolidWorks CAD, FEA, and 3D-printed silicone mold iteration.
 - [Physics-Informed Neural Networks](https://muratkhid.github.io/MuratKhid/projects/research.html): Humphrey MechanoBiology Lab research — JAX-based dual-network PINN for fluid and solid mechanics, CFD-generated training data, constitutive equation discovery for elastomers, GPU-accelerated on NVIDIA L4/A100.
