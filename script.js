@@ -427,9 +427,8 @@
     const e = (fnoErr * 100).toFixed(1);
     if (e === figErrStr) return; // avoid DOM churn at prediction rate
     figErrStr = e;
-    fig.innerHTML = '<strong>Fig. 001</strong> — flow past a cylinder, predicted live by a ' +
-      'neural network (within ' + e + '% of the exact solution)<br />' +
-      '<strong>PhysicalAI</strong> · the cylinder is your cursor';
+    fig.textContent = 'Flow past a cylinder, predicted live by a neural network (within ' + e +
+      '% of the exact solution). Move your cursor to move the cylinder.';
   }
 
   function maybeRequestFNO(now) {
@@ -670,57 +669,7 @@
   if (!reduceMQ.matches) boot();
 })();
 
-/* Animated stat counters */
-(function() {
-  const nums = document.querySelectorAll('.stat__num[data-count]');
-  if (!nums.length || !('IntersectionObserver' in window)) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function animate(el) {
-    const target = parseInt(el.dataset.count, 10);
-    if (reduce) { el.textContent = target; return; }
-    const dur = 1400;
-    const start = performance.now();
-    (function tick(now) {
-      const p = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(eased * target);
-      if (p < 1) requestAnimationFrame(tick);
-    })(start);
-  }
-
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { animate(e.target); obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.5 });
-  nums.forEach(el => obs.observe(el));
-})();
-
-/* Reveal-on-scroll for section content */
-(function() {
-  if (!('IntersectionObserver' in window)) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
-  const items = document.querySelectorAll(
-    '.research__item, .prow, .resume__card, .stat, .publication, .about__figure, .about__card, .tblock, .m2__fig, .m2__card, .m2__phys, .m2__sheet, .rk__find'
-  );
-  items.forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(18px)';
-    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
-  });
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.opacity = '1';
-        e.target.style.transform = 'translateY(0)';
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  items.forEach(el => obs.observe(el));
-})();
 
 /* ── M2Physics · Fig. 007 — a chiplet package on a board, in 3-D ─────────
    An illustration only. Temperature is a plain 2-D conduction sketch over
@@ -1429,7 +1378,7 @@
     $('rkPhase').textContent = PHASES[ph];
     const alt = at(fl.alt_km, tSim), spd = at(fl.speed_m_s, tSim), mach = at(fl.mach, tSim);
     $('rkAlt').textContent = alt > 0.05 ? (alt >= 10 ? alt.toFixed(1) : alt.toFixed(2)) + ' km' : 'sea level';
-    $('rkSpd').textContent = spd >= 1000 ? (spd / 1000).toFixed(2) + ' km/s' + (mach ? ' · M' + Math.round(mach) : '') : Math.round(spd) + ' m/s';
+    $('rkSpd').textContent = spd >= 1000 ? (spd / 1000).toFixed(2) + ' km/s' + (mach ? ', Mach ' + Math.round(mach) : '') : Math.round(spd) + ' m/s';
     $('rkPitch').textContent = Math.round(at(fl.theta_deg, tSim)) + '°';
     $('rkQ').textContent = fmt(at(fl.qdyn_kPa, tSim), ' kPa', 1);
     $('rkG').textContent = fmt(at(fl.decel_g, tSim), ' g', 2);
