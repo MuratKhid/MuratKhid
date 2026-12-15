@@ -95,20 +95,19 @@
 <body>
   <!-- Background layers -->
   <div class="grid-bg" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
 
   <!-- Left navigation rail (desktop) -->
   <aside class="rail">
-    <a href="#" class="rail__brand">Murat<br />Khidoyatov<span>.</span></a>
+    <a href="#" class="rail__brand">Murat<br />Khidoyatov</a>
     <nav class="rail__nav" id="railNav" aria-label="Sections">
-      <a class="rail__link" href="#about"><i>01</i>About</a>
-      <a class="rail__link" href="#m2physics"><i>02</i>M2Physics</a>
-      <a class="rail__link" href="#rocket"><i>03</i>Rocket Design</a>
-      <a class="rail__link" href="coursework.html"><i>04</i>Coursework</a>
-      <a class="rail__link" href="#research"><i>05</i>Research</a>
-      <a class="rail__link" href="#projects"><i>06</i>Projects</a>
-      <a class="rail__link" href="#gallery"><i>07</i>Gallery</a>
-      <a class="rail__link" href="#resume"><i>08</i>Résumé</a>
+      <a class="rail__link" href="#about">About</a>
+      <a class="rail__link" href="#m2physics">M2Physics</a>
+      <a class="rail__link" href="#rocket">Rocket Design</a>
+      <a class="rail__link" href="coursework.html">Coursework</a>
+      <a class="rail__link" href="#research">Research</a>
+      <a class="rail__link" href="#projects">Projects</a>
+      <a class="rail__link" href="#gallery">Gallery</a>
+      <a class="rail__link" href="#resume">Résumé</a>
     </nav>
     <div class="rail__foot">
       <a href="mailto:murat.khidoyatov@yale.edu">Email</a>
@@ -121,7 +120,7 @@
 
   <!-- Slim top bar (mobile) -->
   <header class="mbar">
-    <a href="#" class="mbar__brand">Murat Khidoyatov<span>.</span></a>
+    <a href="#" class="mbar__brand">Murat Khidoyatov</a>
     <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -144,16 +143,15 @@
     <canvas class="hero__canvas" id="flowCanvas" aria-hidden="true"></canvas>
 
     <div class="hero__inner">
-      <p class="hero__label">Mechanical Engineering × Computational Research — Yale '27</p>
 
       <h1 class="hero__title">
         <span class="title__row">Murat</span>
-        <span class="title__row">Khidoyatov<span class="title__dot">.</span></span>
+        <span class="title__row">Khidoyatov</span>
       </h1>
 
       <p class="hero__tag">
-        I design mechanisms that survive the real world —
-        and <em>neural networks that respect its physics.</em>
+        I design mechanisms that hold up outside the lab,
+        and neural networks that respect the physics they model.
       </p>
 
       <div class="hero__meta">
@@ -163,7 +161,7 @@
         </div>
         <div class="meta__col">
           <span class="meta__label">Status</span>
-          <span class="meta__value"><span class="pulse"></span>Open to new projects &amp; opportunities</span>
+          <span class="meta__value">Open to new projects and opportunities</span>
         </div>
         <div class="meta__col">
           <span class="meta__label">Contact</span>
@@ -171,43 +169,26 @@
         </div>
       </div>
     </div>
-
-    <span class="hero__scroll">Scroll ↓</span>
-    <p class="hero__fig">
-      <strong>Fig. 001</strong> — flow past a cylinder, colored by local speed<br />
-      <strong>PhysicalAI</strong> · the cylinder is your cursor
-    </p>
+    <p class="hero__fig">Flow past a cylinder, colored by local speed. Move your cursor to move the cylinder.</p>
   </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <div class="marquee__seq">
-        <span>CFD</span><i>◆</i><span>Physics-Informed Neural Networks</span><i>◆</i><span>GPU Acceleration</span><i>◆</i><span>Mechanism Design</span><i>◆</i><span>FEA</span><i>◆</i><span>CUDA</span><i>◆</i><span>JAX</span><i>◆</i><span>Bayesian Optimization</span><i>◆</i><span>SolidWorks</span><i>◆</i><span>Aerospace Structures</span><i>◆</i><span>3D Printing</span><i>◆</i>
-      </div>
-      <div class="marquee__seq">
-        <span>CFD</span><i>◆</i><span>Physics-Informed Neural Networks</span><i>◆</i><span>GPU Acceleration</span><i>◆</i><span>Mechanism Design</span><i>◆</i><span>FEA</span><i>◆</i><span>CUDA</span><i>◆</i><span>JAX</span><i>◆</i><span>Bayesian Optimization</span><i>◆</i><span>SolidWorks</span><i>◆</i><span>Aerospace Structures</span><i>◆</i><span>3D Printing</span><i>◆</i>
-      </div>
-    </div>
-  </div>
 
   <!-- IMPACT METRICS -->
   <section class="stats" aria-label="Impact metrics">
     <div class="stats__grid">
       <div class="stat">
-        <span class="stat__value"><span class="stat__num" data-count="96">0</span><span class="stat__unit">%</span></span>
-        <span class="stat__label">ML surrogate model accuracy @ ORNL</span>
+        <span class="stat__value"><span class="stat__num">96</span><span class="stat__unit">%</span></span>
+        <span class="stat__label">ML surrogate model accuracy at ORNL</span>
       </div>
       <div class="stat">
-        <span class="stat__value"><span class="stat__num" data-count="66">0</span><span class="stat__unit">%</span></span>
+        <span class="stat__value"><span class="stat__num">66</span><span class="stat__unit">%</span></span>
         <span class="stat__label">Process cycle time cut via DFM tooling</span>
       </div>
       <div class="stat">
-        <span class="stat__value"><span class="stat__unit">$</span><span class="stat__num" data-count="5">0</span>K<span class="stat__unit">+</span></span>
+        <span class="stat__value"><span class="stat__unit">$</span><span class="stat__num">5</span>K<span class="stat__unit">+</span></span>
         <span class="stat__label">Funding secured for pediatric prosthetics</span>
       </div>
       <div class="stat">
-        <span class="stat__value"><span class="stat__num" data-count="100">0</span><span class="stat__unit">+</span></span>
+        <span class="stat__value"><span class="stat__num">100</span><span class="stat__unit">+</span></span>
         <span class="stat__label">Alloy samples structurally characterized</span>
       </div>
     </div>
@@ -216,7 +197,6 @@
   <!-- ABOUT -->
   <section class="section" id="about">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">01</span>
       <h2 class="section__title">About</h2>
     </div>
 
@@ -227,7 +207,7 @@
           mechanical engineering with a strong pull toward computation. I work at the
           intersection of <span class="hl">physics-based modeling, machine learning,
           and aerospace systems</span> — building things that need to move, deform,
-          and survive in the real world.
+          and hold up under load.
         </p>
         <p>
           My research lives in the Humphrey MechanoBiology Lab,
@@ -243,7 +223,7 @@
           designing a Mars rover life-detection system from scratch. I also lead a
           Yale Assistive Independent Design (AID) team building custom pediatric
           prosthetic limbs for local patients. I love creating tools and systems that
-          address real and novel problems, and I'm always looking for new challenges
+          address new problems, and I'm always looking for new challenges
           to tackle.
         </p>
       </div>
@@ -251,10 +231,6 @@
       <aside class="about__side">
         <figure class="about__figure">
           <img src="img/headshot.jpg" alt="Portrait of Murat Khidoyatov" loading="lazy" />
-          <figcaption>
-            <span>Subject: M. Khidoyatov</span>
-            <span>Scale 1:1</span>
-          </figcaption>
         </figure>
 
         <div class="about__card">
@@ -276,14 +252,12 @@
   <!-- M2PHYSICS -->
   <section class="section" id="m2physics">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">02</span>
       <h2 class="section__title">M2Physics</h2>
     </div>
 
     <div class="m2__lead">
       <div class="m2__pitch">
-        <p class="m2__kicker"><span class="tag tag--active">Venture</span>Co-founder · 2026 — Present</p>
-        <h3 class="m2__headline">Physics-consistent simulation, <em>in seconds.</em></h3>
+        <h3 class="m2__headline">Physics-consistent simulation, in seconds.</h3>
         <div class="m2__body">
           <p>
             Every new chip package, circuit board and battery pack has to be
@@ -306,7 +280,7 @@
       </div>
 
       <figure class="m2__fig">
-        <div class="m2__fig-head"><span>Fig. 007 — Chiplet package on a board, 3-D</span><span id="m2Mode">Temperature rise</span></div>
+        <div class="m2__fig-head"><span>Chiplet package on a board, 3-D</span><span id="m2Mode">Temperature rise</span></div>
         <div class="m2__plot">
           <canvas id="m2Canvas" role="img" aria-label="Rotatable 3-D sketch of a two-die chip package on a circuit board, coloured by temperature rise or deformation. Drag to rotate."></canvas>
           <div class="m2__cbar" aria-hidden="true"><span id="m2CbTop">60 K</span><i></i><span id="m2CbBot">0 K</span></div>
@@ -340,112 +314,37 @@
 
     <div class="stats__grid m2__stats">
       <div class="stat">
-        <span class="stat__value"><span class="stat__num" data-count="3">0</span></span>
-        <span class="stat__label">Hardware domains: chip packages, boards, battery packs</span>
-      </div>
-      <div class="stat">
-        <span class="stat__value"><span class="stat__num" data-count="3">0</span></span>
-        <span class="stat__label">Coupled physics: heat, deformation and stress</span>
-      </div>
-      <div class="stat">
-        <span class="stat__value"><span class="stat__num" data-count="90">0</span><span class="stat__unit">%+</span></span>
+        <span class="stat__value"><span class="stat__num">90</span><span class="stat__unit">%+</span></span>
         <span class="stat__label">Average accuracy vs. full finite-element analysis</span>
       </div>
       <div class="stat">
-        <span class="stat__value"><span class="stat__num" data-count="400">0</span></span>
+        <span class="stat__value"><span class="stat__num">400</span></span>
         <span class="stat__label">Solder joints resolved one by one in every package</span>
       </div>
     </div>
 
     <h3 class="m2__subhead">The physics</h3>
-    <div class="m2__chain">
-      <article class="m2__phys">
-        <span class="m2__phys-i">01</span>
-        <h4>Heat</h4>
-        <p>Steady and transient conduction through every layer: chip power maps and hotspots that change over time, heat from battery cells as they charge and discharge, thin bond and interface layers, convection and coolant.</p>
-        <span class="m2__phys-tag">All products</span>
-      </article>
-      <article class="m2__phys">
-        <span class="m2__phys-i">02</span>
-        <h4>Deformation</h4>
-        <p>Silicon, copper, laminate, solder, cell cans and potting all expand by different amounts. The mismatch bends packages, boards and battery packs; M2Physics returns the warpage, peak to valley.</p>
-        <span class="m2__phys-tag">All products</span>
-      </article>
-      <article class="m2__phys">
-        <span class="m2__phys-i">03</span>
-        <h4>Stress</h4>
-        <p>Stress in every layer, down to each individual solder joint, plus potting and can stress around battery cells: the numbers that decide reliability.</p>
-        <span class="m2__phys-tag">All products</span>
-      </article>
-    </div>
+    <dl class="m2__rows">
+      <div><dt>Heat</dt><dd>Steady and transient conduction through every layer: chip power maps and hotspots that change over time, heat from battery cells as they charge and discharge, thin bond and interface layers, convection and coolant.</dd></div>
+      <div><dt>Deformation</dt><dd>Silicon, copper, laminate, solder, cell cans and potting all expand by different amounts. The mismatch bends packages, boards and battery packs; M2Physics returns the warpage, peak to valley.</dd></div>
+      <div><dt>Stress</dt><dd>Stress in every layer, down to each individual solder joint, plus potting and can stress around battery cells: the numbers that decide reliability.</dd></div>
+    </dl>
     <p class="m2__chain-note">Each stage feeds the next. For battery packs, we used this to simulate how cells heat up and deform under different charging conditions: fast charge, interrupted and uneven charging, and charge–discharge cycles.</p>
 
     <h3 class="m2__subhead">Where it runs today</h3>
-    <div class="m2__domains">
-      <article class="m2__card">
-        <div class="m2__card-head"><span>Sheet A</span><span>Thermal · Mechanical</span></div>
-        <svg class="m2__glyph" viewBox="0 0 240 96" aria-hidden="true">
-          <path class="g-line" d="M22 56 V16 H218 V56" />
-          <rect class="g-hot" x="56" y="30" width="74" height="13" />
-          <rect class="g-hot" x="138" y="30" width="46" height="13" />
-          <rect class="g-line" x="48" y="44" width="144" height="7" />
-          <rect class="g-line" x="16" y="56" width="208" height="9" />
-          <g class="g-line">
-            <circle cx="30" cy="70" r="3.2" /><circle cx="44" cy="70" r="3.2" /><circle cx="58" cy="70" r="3.2" /><circle cx="72" cy="70" r="3.2" /><circle cx="86" cy="70" r="3.2" /><circle cx="100" cy="70" r="3.2" /><circle cx="114" cy="70" r="3.2" /><circle cx="128" cy="70" r="3.2" /><circle cx="142" cy="70" r="3.2" /><circle cx="156" cy="70" r="3.2" /><circle cx="170" cy="70" r="3.2" /><circle cx="184" cy="70" r="3.2" /><circle cx="198" cy="70" r="3.2" /><circle cx="212" cy="70" r="3.2" />
-          </g>
-          <rect class="g-line" x="6" y="74" width="228" height="12" />
-        </svg>
-        <h4>Chiplet packages</h4>
-        <p>2.5-D packages from heat spreader to board: two dies on an interposer, the substrate, and every solder joint underneath.</p>
-        <dl class="m2__spec">
-          <dt>You change</dt><dd>Any hotspot layout on each die; steady or transient power</dd>
-          <dt>You get</dt><dd>Die temperatures, package and board warpage, stress in every layer down to each joint</dd>
-        </dl>
-      </article>
-
-      <article class="m2__card">
-        <div class="m2__card-head"><span>Sheet B</span><span>Thermal · Mechanical</span></div>
-        <svg class="m2__glyph" viewBox="0 0 240 96" aria-hidden="true">
-          <rect class="g-line" x="8" y="8" width="224" height="80" rx="3" />
-          <circle class="g-line" cx="18" cy="18" r="3" /><circle class="g-line" cx="222" cy="18" r="3" /><circle class="g-line" cx="18" cy="78" r="3" /><circle class="g-line" cx="222" cy="78" r="3" />
-          <rect class="g-line" x="34" y="20" width="78" height="56" />
-          <rect class="g-hot" x="58" y="36" width="30" height="24" />
-          <rect class="g-line" x="124" y="20" width="16" height="12" /><rect class="g-line" x="146" y="20" width="16" height="12" /><rect class="g-line" x="168" y="20" width="16" height="12" />
-          <rect class="g-line" x="124" y="40" width="10" height="8" /><rect class="g-line" x="140" y="40" width="10" height="8" /><rect class="g-line" x="156" y="40" width="10" height="8" />
-          <rect class="g-line" x="124" y="58" width="96" height="16" />
-          <path class="g-line" d="M196 24 h22 M196 30 h22 M196 36 h22 M196 42 h22" />
-        </svg>
-        <h4>Circuit boards</h4>
-        <p>Full board assemblies (compute module, processor, regulators, M.2 cards) under real power histories.</p>
-        <dl class="m2__spec">
-          <dt>You change</dt><dd>Move, add or remove parts; power traces minutes long</dd>
-          <dt>You get</dt><dd>Hottest components, board warpage over time, side-by-side what-ifs</dd>
-        </dl>
-      </article>
-
-      <article class="m2__card">
-        <div class="m2__card-head"><span>Sheet C</span><span>Thermal · Mechanical</span></div>
-        <svg class="m2__glyph" viewBox="0 0 240 96" aria-hidden="true">
-          <rect class="g-line" x="6" y="6" width="228" height="84" rx="3" />
-          <g class="g-line">
-            <circle cx="26" cy="28" r="14" /><circle cx="58" cy="28" r="14" /><circle cx="90" cy="28" r="14" /><circle cx="154" cy="28" r="14" /><circle cx="186" cy="28" r="14" /><circle cx="218" cy="28" r="12" />
-            <circle cx="42" cy="68" r="14" /><circle cx="74" cy="68" r="14" /><circle cx="106" cy="68" r="14" /><circle cx="138" cy="68" r="14" /><circle cx="170" cy="68" r="14" /><circle cx="202" cy="68" r="14" />
-          </g>
-          <circle class="g-hot" cx="122" cy="28" r="14" />
-          <path class="g-accent" d="M10 48 C 18 40, 34 40, 42 48 S 66 56, 74 48 S 98 40, 106 48 S 130 56, 138 48 S 162 40, 170 48 S 194 56, 202 48 S 226 40, 230 46" />
-        </svg>
-        <h4>Battery packs</h4>
-        <p>A 4680-format structural pack. We simulated its thermomechanical behaviour, how the cells heat up and how the pack deforms, under different charging conditions.</p>
-        <dl class="m2__spec">
-          <dt>You change</dt><dd>Fast charge, interrupted or uneven charging, charge–discharge cycles; 1 to 75-cell blocks</dd>
-          <dt>You get</dt><dd>Cell temperatures, deformation of cells and pack, potting and can stress</dd>
-        </dl>
-      </article>
+    <div class="m2__tablewrap">
+      <table class="m2__table">
+        <thead><tr><th scope="col">Product</th><th scope="col">What is modelled</th><th scope="col">You change</th><th scope="col">You get</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chiplet packages</th><td>2.5-D packages from heat spreader to board: two dies on an interposer, the substrate, and every solder joint underneath.</td><td>Any hotspot layout on each die; steady or transient power</td><td>Die temperatures, package and board warpage, stress in every layer down to each joint</td></tr>
+          <tr><th scope="row">Circuit boards</th><td>Full board assemblies (compute module, processor, regulators, M.2 cards) under power that changes over time.</td><td>Move, add or remove parts; power traces minutes long</td><td>Hottest components, board warpage over time, side-by-side what-ifs</td></tr>
+          <tr><th scope="row">Battery packs</th><td>A 4680-format structural pack. We simulated its thermomechanical behaviour, how the cells heat up and how the pack deforms, under different charging conditions.</td><td>Fast charge, interrupted or uneven charging, charge–discharge cycles; 1 to 75-cell blocks</td><td>Cell temperatures, deformation of cells and pack, potting and can stress</td></tr>
+        </tbody>
+      </table>
     </div>
-
     <h3 class="m2__subhead">Model capability</h3>
     <div class="m2__sheet">
-      <div class="m2__sheet-head"><span>Spec sheet</span><span>Rev. 2026.12</span></div>
+      <div class="m2__sheet-head"><span>Spec sheet</span></div>
       <dl>
         <div><dt>Analyses</dt><dd>Steady state and transient; arbitrary chip power histories; battery charging scenarios: fast charge, interrupted or uneven charging, charge–discharge cycles</dd></div>
         <div><dt>Geometry</dt><dd>2.5-D chiplet packages, populated circuit boards, cylindrical-cell battery blocks</dd></div>
@@ -471,14 +370,12 @@
   <!-- PHYSICS AI FOR ROCKET DESIGN -->
   <section class="section" id="rocket">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">03</span>
       <h2 class="section__title">Physics AI for Rocket Design</h2>
     </div>
 
     <div class="m2__lead rk__lead">
       <div class="m2__pitch">
-        <p class="m2__kicker"><span class="tag tag--active">Research</span>Independent project · 2026</p>
-        <h3 class="m2__headline">A Starship-class re-entry, <em>simulated end to end.</em></h3>
+        <h3 class="m2__headline">A Starship-class re-entry, simulated end to end.</h3>
         <div class="m2__body">
           <p>
             From 120 km to splashdown, a stainless-steel ship falls belly-first
@@ -500,7 +397,7 @@
       </div>
 
       <figure class="m2__fig">
-        <div class="m2__fig-head"><span>Fig. 008 — Flight 14 entry, whole ship</span><span id="rkMode">Exterior, glowing with heat</span></div>
+        <div class="m2__fig-head"><span>Flight 14 entry, whole ship</span><span id="rkMode">Exterior, glowing with heat</span></div>
         <div class="m2__plot">
           <canvas id="rkCanvas" role="img" aria-label="Rotatable 3-D view of the ship during entry, coloured by simulated temperature. Drag to rotate; use the time slider to move through the flight."></canvas>
           <div class="m2__cbar" aria-hidden="true"><span id="rkCbTop">1950 K</span><i></i><span id="rkCbBot">250 K</span></div>
@@ -548,15 +445,15 @@
 
     <div class="stats__grid m2__stats">
       <div class="stat">
-        <span class="stat__value"><span class="stat__num" data-count="1428">0</span><span class="stat__unit">K</span></span>
+        <span class="stat__value"><span class="stat__num">1428</span><span class="stat__unit">K</span></span>
         <span class="stat__label">Peak tile surface on the hull, 4 minutes after entry interface</span>
       </div>
       <div class="stat">
-        <span class="stat__value"><span class="stat__num" data-count="98">0</span><span class="stat__unit">%+</span></span>
+        <span class="stat__value"><span class="stat__num">98</span><span class="stat__unit">%+</span></span>
         <span class="stat__label">Physics AI temperature accuracy vs. finite elements, whole flight</span>
       </div>
       <div class="stat">
-        <span class="stat__value"><span class="stat__num" data-count="90">0</span><span class="stat__unit">%+</span></span>
+        <span class="stat__value"><span class="stat__num">90</span><span class="stat__unit">%+</span></span>
         <span class="stat__label">Physics AI stress accuracy vs. finite elements, whole flight</span>
       </div>
       <div class="stat">
@@ -566,32 +463,16 @@
     </div>
 
     <h3 class="m2__subhead">The physics</h3>
-    <div class="m2__chain">
-      <article class="m2__phys">
-        <span class="m2__phys-i">01</span>
-        <h4>Trajectory &amp; heating</h4>
-        <p>Deorbit to splashdown through a standard atmosphere, flown belly-first at 60° angle of attack, with the plasma heating it brings to every point of the ship.</p>
-        <span class="m2__phys-tag">Flight</span>
-      </article>
-      <article class="m2__phys">
-        <span class="m2__phys-i">02</span>
-        <h4>Heat</h4>
-        <p>Heat through tiles and 4 mm steel, radiation to space, cryogenic propellant cooling the tank wall from inside, seawater after splashdown.</p>
-        <span class="m2__phys-tag">Thermal</span>
-      </article>
-      <article class="m2__phys">
-        <span class="m2__phys-i">03</span>
-        <h4>Structure</h4>
-        <p>Dynamic, coupled response of the hull: bowing, ringing, tank pressure, the flip and landing burn, the water slam, buckling and permanent plastic damage.</p>
-        <span class="m2__phys-tag">Mechanical</span>
-      </article>
-    </div>
+    <dl class="m2__rows">
+      <div><dt>Trajectory &amp; heating</dt><dd>Deorbit to splashdown through a standard atmosphere, flown belly-first at 60° angle of attack, with the plasma heating it brings to every point of the ship.</dd></div>
+      <div><dt>Heat</dt><dd>Heat through tiles and 4 mm steel, radiation to space, cryogenic propellant cooling the tank wall from inside, seawater after splashdown.</dd></div>
+      <div><dt>Structure</dt><dd>Dynamic, coupled response of the hull: bowing, ringing, tank pressure, the flip and landing burn, the water slam, buckling and permanent plastic damage.</dd></div>
+    </dl>
     <p class="m2__chain-note">Steel properties change from cryogenic temperatures to 1500 K, and every piece of the physics is checked against exact textbook solutions before it is trusted.</p>
 
     <h3 class="m2__subhead">What the simulations showed</h3>
-    <div class="rk__findings">
-      <article class="rk__find rk__find--wide">
-        <span class="rk__find-i">Finding 01</span>
+    <div class="rk__rows">
+      <article class="rk__row">
         <h4>Centimetres of tile hold back a thousand kelvin</h4>
         <p>Peak windward steel temperature through the entry, against tile thickness. The tiles conduct heat about 130× worse than steel, while the 4 mm steel carries the loads. The ship shown here has 30 mm (blue).</p>
         <div class="rk__bars" role="img" aria-label="Peak steel temperature: no tile 1452 K, 10 mm 505 K, 20 mm 393 K, 30 mm 349 K, 45 mm 310 K, 60 mm 285 K">
@@ -603,28 +484,23 @@
           <div class="rk__bar"><span>60 mm</span><i style="--v:285"></i><b>285 K</b></div>
         </div>
       </article>
-      <article class="rk__find">
-        <span class="rk__find-i">Finding 02</span>
+      <article class="rk__row">
         <h4>The whole ship bows</h4>
         <p>The windward belly runs hotter than the leeward side, so the 52 m ship bends like a bimetal strip: 156 MPa peak stress, mostly along its length.</p>
       </article>
-      <article class="rk__find">
-        <span class="rk__find-i">Finding 03</span>
+      <article class="rk__row">
         <h4>Tank pressure keeps it round</h4>
         <p>Unpressurised, the hull section buckles. About 2.4–3 bar holds it, with the landing flip and floating afterwards as the hardest moments, not peak heating.</p>
       </article>
-      <article class="rk__find">
-        <span class="rk__find-i">Finding 04</span>
+      <article class="rk__row">
         <h4>The splashdown slam leaves a dent</h4>
         <p>Tipping over into the sea at about 12 m/s yields the steel: 1.1% plastic strain and a 7.6 mm permanent dent in hardened steel, 31 mm in annealed.</p>
       </article>
-      <article class="rk__find">
-        <span class="rk__find-i">Finding 05</span>
+      <article class="rk__row">
         <h4>A lost tile at peak heating</h4>
         <p>Bare steel meets the plasma and reaches about 1290 K, far past what it can carry, and the hull rings in its slow 8-second oval mode.</p>
       </article>
-      <article class="rk__find">
-        <span class="rk__find-i">Finding 06</span>
+      <article class="rk__row">
         <h4>When inertia matters</h4>
         <p>Entry heating rises over ~100 s, slow enough that the hull follows it almost statically. Heat it 100× faster and stresses shift by 18%.</p>
       </article>
@@ -632,7 +508,7 @@
 
     <h3 class="m2__subhead">Model capability</h3>
     <div class="m2__sheet">
-      <div class="m2__sheet-head"><span>Spec sheet</span><span>Rev. 2026.12</span></div>
+      <div class="m2__sheet-head"><span>Spec sheet</span></div>
       <dl>
         <div><dt>Scope</dt><dd>Whole re-entry, entry interface to afloat: heating, flip, landing burn, splashdown</dd></div>
         <div><dt>Physics</dt><dd>Transient heat with radiation, coupled to dynamic structure; buckling and pressure stiffening; cyclic plasticity and permanent dents</dd></div>
@@ -658,19 +534,17 @@
   <!-- RESEARCH & PUBLICATIONS -->
   <section class="section" id="research">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">05</span>
       <h2 class="section__title">Research</h2>
     </div>
 
     <div class="research__list">
       <article class="research__item">
         <div class="research__meta">
-          <span class="tag tag--active">Ongoing</span>
           <span class="research__date">2023 — Present</span>
         </div>
         <div class="research__content">
           <h3 class="research__title">Physics-Informed Neural Networks for Hyperelastic Mechanics</h3>
-          <p class="research__org">Yale Engineering MechanoBiology Lab · Undergraduate Researcher</p>
+          <p class="research__org">Yale Engineering MechanoBiology Lab, Undergraduate Researcher</p>
           <p class="research__body">
             Developing a JAX-based dual-network architecture that couples displacement
             prediction with a learned energy function. Uses automatic differentiation
@@ -686,12 +560,11 @@
 
       <article class="research__item">
         <div class="research__meta">
-          <span class="tag">Internship</span>
           <span class="research__date">Summer 2025</span>
         </div>
         <div class="research__content">
           <h3 class="research__title">ML-Driven Alloy Design under Sparse Experimental Data</h3>
-          <p class="research__org">Oak Ridge National Laboratory · Research Intern</p>
+          <p class="research__org">Oak Ridge National Laboratory, Research Intern</p>
           <p class="research__body">
             Built ML surrogate models (96% predictive accuracy) integrated with
             Bayesian Optimization to navigate high-dimensional alloy design spaces.
@@ -720,19 +593,16 @@
   <!-- PROJECTS -->
   <section class="section" id="projects">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">06</span>
       <h2 class="section__title">Projects</h2>
     </div>
 
     <article class="prow">
       <a href="projects/mars-rover.html" class="prow__media">
         <span class="prow__imgwrap"><img src="img/rover-deployment.jpg" alt="Mars rover chassis assembly" loading="lazy" /></span>
-        <span class="prow__fig">Fig. 01 — Rover</span>
       </a>
       <div class="prow__info">
-        <div class="prow__index">01</div>
-        <p class="prow__role">Lead Engineer · Yale Undergraduate Robotics</p>
         <h3 class="prow__title"><a href="projects/mars-rover.html">Mars Rover Life-Detection System</a></h3>
+        <p class="prow__role">Lead Engineer, Yale Undergraduate Robotics</p>
         <p class="prow__body">
           Leading mechanism design and structural integration of a deployable
           life-detection rover. Designed a 4-DoF robotic arm with a custom
@@ -749,12 +619,10 @@
     <article class="prow">
       <a href="projects/prosthetics.html" class="prow__media">
         <span class="prow__imgwrap"><img src="img/prosthetic-glove.jpg" alt="Pediatric prosthetic limb prototype" loading="lazy" /></span>
-        <span class="prow__fig">Fig. 02 — Prosthetics</span>
       </a>
       <div class="prow__info">
-        <div class="prow__index">02</div>
-        <p class="prow__role">Team Lead · Yale AID</p>
         <h3 class="prow__title"><a href="projects/prosthetics.html">Pediatric Prosthetic Limb</a></h3>
+        <p class="prow__role">Team Lead, Yale AID</p>
         <p class="prow__body">
           Led a 7-member multidisciplinary team to deliver a custom passive
           prosthetic limb to a pediatric patient. Secured $5,000+ in project
@@ -771,12 +639,10 @@
     <article class="prow">
       <a href="projects/research.html" class="prow__media">
         <span class="prow__imgwrap"><img src="img/flow-CFD.jpg" alt="CFD simulation of flow around a cylinder" loading="lazy" /></span>
-        <span class="prow__fig">Fig. 03 — CFD</span>
       </a>
       <div class="prow__info">
-        <div class="prow__index">03</div>
-        <p class="prow__role">Research · Humphrey Lab</p>
         <h3 class="prow__title"><a href="projects/research.html">CFD-Trained PINN Pipeline</a></h3>
+        <p class="prow__role">Research, Humphrey Lab</p>
         <p class="prow__body">
           Developed Python CFD simulations of flow around a cylinder, generating
           ground-truth datasets used to train physics-informed neural networks.
@@ -793,12 +659,10 @@
     <article class="prow">
       <a href="projects/spectrometer.html" class="prow__media">
         <span class="prow__imgwrap"><img src="img/spectrometer.jpg" alt="Custom spectrometer build" loading="lazy" /></span>
-        <span class="prow__fig">Fig. 04 — Optics</span>
       </a>
       <div class="prow__info">
-        <div class="prow__index">04</div>
-        <p class="prow__role">Yale Robotics · Science Sub-team</p>
         <h3 class="prow__title"><a href="projects/spectrometer.html">Custom Spectrometer</a></h3>
+        <p class="prow__role">Yale Robotics, Science Sub-team</p>
         <p class="prow__body">
           Designed and built a custom spectrometer from scratch using Fourier
           decomposition of light wave data and image analysis. Integrated with
@@ -814,12 +678,10 @@
     <article class="prow">
       <a href="projects/ornl.html" class="prow__media">
         <span class="prow__imgwrap"><img src="img/ornl-lab.jpg" alt="Oak Ridge National Lab research" loading="lazy" /></span>
-        <span class="prow__fig">Fig. 05 — ORNL</span>
       </a>
       <div class="prow__info">
-        <div class="prow__index">05</div>
-        <p class="prow__role">R&amp;D Intern · Oak Ridge National Lab</p>
         <h3 class="prow__title"><a href="projects/ornl.html">Nuclear Material Handling Tooling</a></h3>
+        <p class="prow__role">R&amp;D Intern, Oak Ridge National Lab</p>
         <p class="prow__body">
           Designed and fabricated 3D-printed tooling for graphite handling using
           Design for Manufacturing principles, reducing process cycle time by
@@ -836,12 +698,10 @@
     <article class="prow">
       <a href="projects/research.html" class="prow__media">
         <span class="prow__imgwrap"><img src="img/pinn-results.jpg" alt="PINN material prediction results" loading="lazy" /></span>
-        <span class="prow__fig">Fig. 06 — PINNs</span>
       </a>
       <div class="prow__info">
-        <div class="prow__index">06</div>
-        <p class="prow__role">Research · Humphrey Lab</p>
         <h3 class="prow__title"><a href="projects/research.html">Constitutive Equation Discovery</a></h3>
+        <p class="prow__role">Research, Humphrey Lab</p>
         <p class="prow__body">
           Architected a deep learning model in JAX/PyTorch to automate constitutive
           equation discovery for elastomers. Achieved ±90% prediction accuracy on
@@ -858,11 +718,10 @@
   <!-- GALLERY -->
   <section class="section section--gallery" id="gallery">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">07</span>
       <h2 class="section__title">Gallery</h2>
     </div>
 
-    <p class="gallery__hint">Physical builds, prototypes, lab work — keep scrolling</p>
+    <p class="gallery__hint">Builds, prototypes and lab work.</p>
   </section>
 
   <!-- Horizontal-scroll-on-vertical-scroll carousel -->
@@ -871,27 +730,27 @@
       <div class="hscroll__track" id="hscrollTrack">
         <figure class="hscroll__slide">
           <img src="img/rover-deployment.jpg" alt="Rover chassis assembly" loading="lazy" />
-          <figcaption><span class="cap__num">Fig. 01</span>Rover chassis assembly · 2025</figcaption>
+          <figcaption>Rover chassis assembly, 2025</figcaption>
         </figure>
         <figure class="hscroll__slide">
           <img src="img/actuator-test.jpg" alt="4-DOF rover arm test" loading="lazy" />
-          <figcaption><span class="cap__num">Fig. 02</span>4-DoF rover arm validation</figcaption>
+          <figcaption>4-DoF rover arm validation</figcaption>
         </figure>
         <figure class="hscroll__slide">
           <img src="img/spectrometer.jpg" alt="Custom spectrometer build" loading="lazy" />
-          <figcaption><span class="cap__num">Fig. 03</span>Custom spectrometer build</figcaption>
+          <figcaption>Custom spectrometer build</figcaption>
         </figure>
         <figure class="hscroll__slide">
           <img src="img/ornl-lab.jpg" alt="Oak Ridge research poster" loading="lazy" />
-          <figcaption><span class="cap__num">Fig. 04</span>ORNL — ML alloy optimization</figcaption>
+          <figcaption>ORNL — ML alloy optimization</figcaption>
         </figure>
         <figure class="hscroll__slide">
           <img src="img/prosthetic-glove.jpg" alt="Pediatric prosthetic limb" loading="lazy" />
-          <figcaption><span class="cap__num">Fig. 05</span>Pediatric prosthetic limb</figcaption>
+          <figcaption>Pediatric prosthetic limb</figcaption>
         </figure>
         <figure class="hscroll__slide">
           <img src="img/flow-CFD.jpg" alt="Simulating flow around a cylinder" loading="lazy" />
-          <figcaption><span class="cap__num">Fig. 06</span>Simulating flow around a cylinder</figcaption>
+          <figcaption>Simulating flow around a cylinder</figcaption>
         </figure>
       </div>
 
@@ -904,18 +763,16 @@
   <!-- RESUME -->
   <section class="section" id="resume">
     <div class="section__head">
-      <span class="section__index" aria-hidden="true">08</span>
       <h2 class="section__title">Résumé</h2>
     </div>
 
     <p class="resume__intro">
-      Two versions, tailored to different roles. Both PDFs.
+      Two versions, each written for a different kind of role, both as PDFs.
       For the full class list, see the <a href="coursework.html">coursework page</a>.
     </p>
 
     <div class="resume__grid">
       <a class="resume__card" href="resume/Murat_Khidoyatov_s_Mechanical_Engineering_Resume.pdf" download>
-        <span class="resume__tag">Doc. R-01 — Hardware <span class="resume__icon">↘</span></span>
         <div class="resume__body">
           <h3>Mechanical Engineering</h3>
           <p>Hardware-focused: CAD, FEA, mechanism design, fabrication, aerospace structures.</p>
@@ -924,7 +781,6 @@
       </a>
 
       <a class="resume__card" href="resume/Murat_Khidoyatov_ML_Resume.pdf" download>
-        <span class="resume__tag">Doc. R-02 — Computational <span class="resume__icon">↘</span></span>
         <div class="resume__body">
           <h3>Machine Learning &amp; Scientific Computing</h3>
           <p>Focus: ML, scientific computing, CFD, PINNs, GPU acceleration.</p>
@@ -939,7 +795,7 @@
     <div class="tblock">
       <div class="tblock__cell tblock__cell--wide">
         <span class="tblock__title">Murat Khidoyatov — Portfolio</span>
-        <span class="tblock__sub">Designed &amp; built by hand · no template</span>
+        <span class="tblock__sub">Designed and built by Murat Khidoyatov</span>
       </div>
       <div class="tblock__cell">
         <span class="tblock__k">Drawn by</span>
