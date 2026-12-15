@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Physics-informed neural networks for fluid & solid mechanics — JAX dual-network PINNs trained on CFD data, GPU-accelerated on NVIDIA L4/A100 hardware." />
-  <title>PINN Research · Murat Khidoyatov</title>
+  <title>PINN Research — Murat Khidoyatov</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,20 +30,19 @@
 </head>
 <body>
   <div class="grid-bg" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
 
   <!-- Left navigation rail (desktop) -->
   <aside class="rail">
-    <a href="../" class="rail__brand">Murat<br />Khidoyatov<span>.</span></a>
+    <a href="../" class="rail__brand">Murat<br />Khidoyatov</a>
     <nav class="rail__nav" aria-label="Sections">
-      <a class="rail__link" href="../#about"><i>01</i>About</a>
-      <a class="rail__link" href="../#m2physics"><i>02</i>M2Physics</a>
-      <a class="rail__link" href="../#rocket"><i>03</i>Rocket Design</a>
-      <a class="rail__link" href="../coursework.html"><i>04</i>Coursework</a>
-      <a class="rail__link" href="../#research"><i>05</i>Research</a>
-      <a class="rail__link" href="../#projects"><i>06</i>Projects</a>
-      <a class="rail__link" href="../#gallery"><i>07</i>Gallery</a>
-      <a class="rail__link" href="../#resume"><i>08</i>Résumé</a>
+      <a class="rail__link" href="../#about">About</a>
+      <a class="rail__link" href="../#m2physics">M2Physics</a>
+      <a class="rail__link" href="../#rocket">Rocket Design</a>
+      <a class="rail__link" href="../coursework.html">Coursework</a>
+      <a class="rail__link" href="../#research">Research</a>
+      <a class="rail__link" href="../#projects">Projects</a>
+      <a class="rail__link" href="../#gallery">Gallery</a>
+      <a class="rail__link" href="../#resume">Résumé</a>
     </nav>
     <div class="rail__foot">
       <a href="mailto:murat.khidoyatov@yale.edu">Email</a>
@@ -56,7 +55,7 @@
 
   <!-- Slim top bar (mobile) -->
   <header class="mbar">
-    <a href="../" class="mbar__brand">Murat Khidoyatov<span>.</span></a>
+    <a href="../" class="mbar__brand">Murat Khidoyatov</a>
     <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -76,10 +75,9 @@
 
   <!-- Hero -->
   <section class="section proj-hero">
-    <a href="../#projects" class="proj-back">← projects</a>
-    <div class="proj-hero__label">P-03 / P-06 · Yale MechanoBiology Lab · 2023 — Present</div>
+    <a href="../#projects" class="proj-back">Back to projects</a>
     <h1 class="proj-hero__title">Physics-Informed Neural Networks</h1>
-    <p class="proj-hero__role">Undergraduate Researcher · Humphrey MechanoBiology Lab</p>
+    <p class="proj-hero__role">Undergraduate Researcher, Humphrey MechanoBiology Lab at Yale, 2023 to present</p>
     <div class="proj-hero__tags">
       <span>JAX</span>
       <span>PyTorch</span>
@@ -99,12 +97,12 @@
       <img src="../img/flow-CFD.jpg" alt="CFD simulation — flow around a cylinder" />
       <img src="../img/pinn-results.jpg" alt="PINN predictions vs FEA ground truth" />
     </div>
-    <p class="proj-images__caption">Left: CFD flow around a cylinder (fluid mechanics) · Right: PINN stress field predictions vs. FEA ground truth (solid mechanics)</p>
+    <p class="proj-images__caption">Left: CFD flow around a cylinder (fluid mechanics), Right: PINN stress field predictions vs. FEA ground truth (solid mechanics)</p>
   </div>
 
   <!-- Framework Animation -->
   <div class="framework-viz">
-    <div class="framework-viz__label">animated · inverse material discovery · optimization loop</div>
+    <div class="framework-viz__label">Inverse material discovery: the optimization loop, animated</div>
     <canvas id="frameworkCanvas" aria-label="Animated diagram of the inverse material discovery optimization loop"></canvas>
     <p class="proj-images__caption">Adam optimizer iteratively updates C1 and D1 until the surrogate model's predicted deformation matches the target — 4 iterations shown</p>
   </div>
@@ -116,7 +114,6 @@
       <main>
         <!-- Shared architecture -->
         <div class="proj-subsection">
-          <div class="proj-subsection__label">core idea</div>
           <h2 class="proj-subsection__title">One Architecture, Two Physics Domains</h2>
           <p>
             The same neural network architecture — a physics-informed neural network (PINN)
@@ -137,7 +134,6 @@
 
         <!-- Sub-project 1: CFD -->
         <div class="proj-subsection">
-          <div class="proj-subsection__label">domain · 01 — fluid mechanics</div>
           <h2 class="proj-subsection__title">CFD Pipeline for Flow Around a Cylinder</h2>
           <p>
             To generate ground-truth training data for the fluid mechanics PINN, I built a
@@ -166,7 +162,6 @@
 
         <!-- Sub-project 2: Solid mechanics PINN -->
         <div class="proj-subsection">
-          <div class="proj-subsection__label">domain · 02 — solid mechanics</div>
           <h2 class="proj-subsection__title">Constitutive Equation Discovery for Hyperelastic Materials</h2>
           <p>
             For solid mechanics, I developed a two-network architecture in JAX and PyTorch
@@ -200,7 +195,7 @@
         <!-- Publication -->
         <div class="proj-subsection">
           <div class="publication">
-            <div class="publication__label">publication · pending submission</div>
+            <div class="publication__label">publication, pending submission</div>
             <p class="publication__cite">
               Shirani, M., Gueldner, P. H., <strong>Khidoyatov, M.</strong>, Warren, J. L.,
               Ninno, F., &amp; Humphrey, J. D. (2026).
@@ -222,26 +217,22 @@
           <div class="card__row"><span>frameworks</span><span>JAX, PyTorch, CUDA</span></div>
           <div class="card__row"><span>benchmarks</span><span>COMSOL, ABAQUS</span></div>
           <div class="card__row"><span>accuracy</span><span>±7% vs. FEA</span></div>
-          <div class="card__row"><span>status</span><span>Ongoing · paper pending</span></div>
+          <div class="card__row"><span>status</span><span>Ongoing, paper pending</span></div>
         </div>
 
         <div class="proj-sidebar__card">
           <h4>Other Projects</h4>
           <a href="mars-rover.html" class="proj-other-link">
             <span>Mars Rover System</span>
-            <span class="proj-other-link__num">P-01</span>
           </a>
           <a href="prosthetics.html" class="proj-other-link">
             <span>Pediatric Prosthetic</span>
-            <span class="proj-other-link__num">P-02</span>
           </a>
           <a href="spectrometer.html" class="proj-other-link">
             <span>Custom Spectrometer</span>
-            <span class="proj-other-link__num">P-04</span>
           </a>
           <a href="ornl.html" class="proj-other-link">
-            <span>ORNL · ML &amp; Materials</span>
-            <span class="proj-other-link__num">P-05</span>
+            <span>ORNL, ML &amp; Materials</span>
           </a>
         </div>
       </aside>
@@ -253,7 +244,7 @@
     <div class="tblock">
       <div class="tblock__cell tblock__cell--wide">
         <span class="tblock__title">Murat Khidoyatov — Portfolio</span>
-        <span class="tblock__sub">Designed &amp; built by hand · no template</span>
+        <span class="tblock__sub">Designed and built by Murat Khidoyatov</span>
       </div>
       <div class="tblock__cell">
         <span class="tblock__k">Drawn by</span>
@@ -527,7 +518,7 @@
 
       const subtexts = {
         params: `C1 = ${c1_disp.toFixed(2)}   D1 = ${d1_disp.toFixed(2)}`,
-        pull:   '10% · 15% · 25%',
+        pull:   '10%, 15%, 25%',
         model:  null,
         pred:   'û(x, y)',
         target: 'u(x, y)',
