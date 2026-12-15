@@ -2464,3 +2464,5 @@ a.hl:hover { color: var(--accent); }
 }
 
 .proj-hero__role { font-size: 15px; color: var(--text-dim); }
+
+.resume__grid--one { grid-template-columns: minmax(0, 560px); }
