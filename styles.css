@@ -1021,7 +1021,7 @@ a.hl:hover { color: var(--accent); }
 
 .hscroll {
   position: relative;
-  height: 460vh;
+  height: 680vh;
   background: transparent;
   z-index: 2;
 }
@@ -2023,23 +2023,6 @@ a.hl:hover { color: var(--accent); }
 /* rocket section — timeline, flight readouts, findings */
 .m2__lead.rk__lead { grid-template-columns: 1fr; gap: clamp(2rem, 4vw, 3rem); }
 
-.rk__lead .m2__pitch {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  grid-template-areas: "kicker body" "head body" "head tags";
-  grid-template-rows: auto auto 1fr;
-  column-gap: clamp(2rem, 5vw, 4.5rem);
-}
-
-.rk__lead .m2__kicker { grid-area: kicker; }
-.rk__lead .m2__headline { grid-area: head; }
-.rk__lead .m2__body { grid-area: body; }
-.rk__lead .m2__tags { grid-area: tags; }
-
-@media (max-width: 900px) {
-  .rk__lead .m2__pitch { grid-template-columns: 1fr; grid-template-areas: "kicker" "head" "body" "tags"; }
-}
-
 #rkCanvas { aspect-ratio: 12 / 5; }
 
 @media (max-width: 700px) {
@@ -2490,3 +2473,85 @@ a.hl:hover { color: var(--accent); }
 @media (max-width: 760px) {
   .tf__cad { grid-template-columns: 1fr; }
 }
+
+/* ── Project briefs: the goal, then what I did ── */
+.brief {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem clamp(2rem, 5vw, 4.5rem);
+}
+.brief--stack { grid-template-columns: 1fr; }
+.brief__label {
+  font-family: var(--font-text);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+.brief p, .brief li { color: var(--text-dim); font-size: 15.5px; line-height: 1.65; max-width: 56ch; }
+.brief p + p { margin-top: 0.8em; }
+.brief strong { color: var(--text); font-weight: 500; }
+.brief ul { list-style: none; }
+.brief li { position: relative; padding-left: 1.3em; }
+.brief li + li { margin-top: 0.4em; }
+.brief li::before { content: '–'; position: absolute; left: 0; color: var(--accent); }
+.proj-hero .brief { margin-top: 2.4rem; padding-top: 1.8rem; border-top: 1px solid var(--border); }
+
+.brief__card { margin-bottom: 1.3em; }
+.brief__card > div + div { margin-top: 0.8em; }
+.brief__card dt { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.brief__card dd { color: var(--text-dim); font-size: 14.5px; line-height: 1.7; max-width: 58ch; }
+
+/* long specifications stay folded until asked for */
+.more { margin-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.more summary { cursor: pointer; padding: 1.1rem 0; font-size: 1.05rem; font-weight: 600; color: var(--accent); }
+.more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.more[open] { padding-bottom: 2rem; }
+.more .m2__subhead { margin-top: 2.2rem; }
+.more summary + .m2__subhead { margin-top: 0.8rem; }
+
+@media (max-width: 760px) {
+  .brief { grid-template-columns: 1fr; }
+}
+
+/* ── Projects heading and menu groups ── */
+.group {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: 0;
+}
+.group__title {
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  border-top: 2px solid var(--accent);
+  padding-top: 1rem;
+}
+.group__text { margin-top: 0.25rem; font-size: 15.5px; color: var(--text-dim); }
+.group + .section { padding-top: clamp(2rem, 4vw, 3rem); }
+
+.rail__group, .mobile-menu__group {
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.rail__group { margin: 0.9rem 0 0.15rem; }
+.mobile-menu__group { padding: 1.1rem 0 0.2rem; font-size: 13px; }
+
+/* keep the grouped menu clear of the footer links on short screens */
+.rail__foot { padding-top: 1rem; }
+@media (max-height: 760px) {
+  .rail { padding-top: 1.4rem; padding-bottom: 1rem; }
+  .rail__nav { margin-top: 1.4rem; }
+  .rail__link { padding: 0.4em 0; }
+  .rail__group { margin-top: 0.6rem; }
+}
+@media (max-height: 620px) {
+  .rail { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+}
+
+/* unlabelled gap between menu groups */
+.rail__group.is-gap { margin: 0.45rem 0; }
+.mobile-menu__group.is-gap { padding: 0.5rem 0 0; }
