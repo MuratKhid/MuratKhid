@@ -101,12 +101,14 @@
     <a href="#" class="rail__brand">Murat<br />Khidoyatov</a>
     <nav class="rail__nav" id="railNav" aria-label="Sections">
       <a class="rail__link" href="#about">About</a>
+      <span class="rail__group">Projects</span>
       <a class="rail__link" href="#m2physics">M2Physics</a>
       <a class="rail__link" href="#rocket">Rocket Design</a>
       <a class="rail__link" href="#turbofan">Turbofan Engine</a>
-      <a class="rail__link" href="coursework.html">Coursework</a>
       <a class="rail__link" href="#research">Research</a>
-      <a class="rail__link" href="#projects">Projects</a>
+      <a class="rail__link" href="#projects">More Projects</a>
+      <span class="rail__group is-gap" aria-hidden="true"></span>
+      <a class="rail__link" href="coursework.html">Coursework</a>
       <a class="rail__link" href="#gallery">Gallery</a>
       <a class="rail__link" href="#resume">Résumé</a>
     </nav>
@@ -130,12 +132,14 @@
   <!-- Mobile menu -->
   <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <a href="#about">About</a>
+    <span class="mobile-menu__group">Projects</span>
     <a href="#m2physics">M2Physics</a>
     <a href="#rocket">Rocket Design</a>
     <a href="#turbofan">Turbofan Engine</a>
-    <a href="coursework.html">Coursework</a>
     <a href="#research">Research</a>
-    <a href="#projects">Projects</a>
+    <a href="#projects">More Projects</a>
+    <span class="mobile-menu__group is-gap" aria-hidden="true"></span>
+    <a href="coursework.html">Coursework</a>
     <a href="#gallery">Gallery</a>
     <a href="#resume">Résumé</a>
   </nav>
@@ -251,6 +255,11 @@
     </div>
   </section>
 
+  <header class="section group">
+    <h2 class="group__title">Projects</h2>
+    <p class="group__text">M2Physics, rocket re-entry, a turbofan engine and research.</p>
+  </header>
+
   <!-- M2PHYSICS -->
   <section class="section" id="m2physics">
     <div class="section__head">
@@ -260,21 +269,20 @@
     <div class="m2__lead">
       <div class="m2__pitch">
         <h3 class="m2__headline">Physics-consistent simulation, in seconds.</h3>
-        <div class="m2__body">
-          <p>
-            Every new chip package, circuit board and battery pack has to be
-            checked for <strong>heat, warpage and stress</strong> before it is
-            built. Today that means hours of setup and solving per design,
-            usually by a specialist analyst, so most design ideas never get
-            simulated at all.
-          </p>
-          <p>
-            M2Physics is the simulation engine I'm building to change that.
-            An engineer describes a design and gets the full thermal and
-            mechanical picture back while they are still designing,
-            <strong>checked against full finite-element analysis</strong>,
-            and running on their own machines, so designs never leave the building.
-          </p>
+        <div class="brief brief--stack">
+          <div>
+            <h4 class="brief__label">Project goal</h4>
+            <p>Every new chip package, circuit board and battery pack has to be checked for <strong>heat, warpage and stress</strong> before it is built. That takes hours of specialist work per design, so most ideas are never simulated.</p>
+            <p>M2Physics aims to give engineers those answers <strong>in seconds, while they are still designing</strong>, on their own machines.</p>
+          </div>
+          <div>
+            <h4 class="brief__label">What I did</h4>
+            <ul>
+              <li>Co-founded the startup and am building its simulation engine</li>
+              <li>Applied it to three products: chip packages, circuit boards and battery packs</li>
+              <li>Checked the results against full finite-element analysis: 90%+ average accuracy</li>
+            </ul>
+          </div>
         </div>
         <div class="research__tech m2__tags">
           <span>Advanced packaging</span><span>Circuit boards</span><span>Battery packs</span><span>Heat transfer</span><span>Warpage</span><span>Stress</span><span>Thermomechanics</span>
@@ -325,14 +333,6 @@
       </div>
     </div>
 
-    <h3 class="m2__subhead">The physics</h3>
-    <dl class="m2__rows">
-      <div><dt>Heat</dt><dd>Steady and transient conduction through every layer: chip power maps and hotspots that change over time, heat from battery cells as they charge and discharge, thin bond and interface layers, convection and coolant.</dd></div>
-      <div><dt>Deformation</dt><dd>Silicon, copper, laminate, solder, cell cans and potting all expand by different amounts. The mismatch bends packages, boards and battery packs; M2Physics returns the warpage, peak to valley.</dd></div>
-      <div><dt>Stress</dt><dd>Stress in every layer, down to each individual solder joint, plus potting and can stress around battery cells: the numbers that decide reliability.</dd></div>
-    </dl>
-    <p class="m2__chain-note">Each stage feeds the next. For battery packs, we used this to simulate how cells heat up and deform under different charging conditions: fast charge, interrupted and uneven charging, and charge–discharge cycles.</p>
-
     <h3 class="m2__subhead">Where it runs today</h3>
     <div class="m2__tablewrap">
       <table class="m2__table">
@@ -344,6 +344,17 @@
         </tbody>
       </table>
     </div>
+
+    <details class="more">
+    <summary>Technical details</summary>
+    <h3 class="m2__subhead">The physics</h3>
+    <dl class="m2__rows">
+      <div><dt>Heat</dt><dd>Steady and transient conduction through every layer: chip power maps and hotspots that change over time, heat from battery cells as they charge and discharge, thin bond and interface layers, convection and coolant.</dd></div>
+      <div><dt>Deformation</dt><dd>Silicon, copper, laminate, solder, cell cans and potting all expand by different amounts. The mismatch bends packages, boards and battery packs; M2Physics returns the warpage, peak to valley.</dd></div>
+      <div><dt>Stress</dt><dd>Stress in every layer, down to each individual solder joint, plus potting and can stress around battery cells: the numbers that decide reliability.</dd></div>
+    </dl>
+    <p class="m2__chain-note">Each stage feeds the next. For battery packs, we used this to simulate how cells heat up and deform under different charging conditions: fast charge, interrupted and uneven charging, and charge–discharge cycles.</p>
+
     <h3 class="m2__subhead">Model capability</h3>
     <div class="m2__sheet">
       <div class="m2__sheet-head"><span>Spec sheet</span></div>
@@ -357,12 +368,13 @@
         <div><dt>Runs on</dt><dd>The engineer's own workstation or laptop, on-premise; designs never leave the building</dd></div>
       </dl>
     </div>
+    </details>
 
     <div class="publication m2__note">
       <div class="publication__label">A note on this page</div>
       <p class="publication__cite">
-        M2Physics' methods are proprietary, so this page shows <strong>what it
-        does, not how</strong>. If you design chips, boards or battery packs and
+        How the engine works is not explained here, because it is
+        <strong>proprietary technology of my startup</strong>. If you design chips, boards or battery packs and
         want to see it on your own design, I'd love to hear from you.
         <a class="prow__link m2__cta" href="mailto:murat.khidoyatov@yale.edu?subject=M2Physics">Get in touch</a>
       </p>
@@ -378,20 +390,22 @@
     <div class="m2__lead rk__lead">
       <div class="m2__pitch">
         <h3 class="m2__headline">A Starship-class re-entry, simulated end to end.</h3>
-        <div class="m2__body">
-          <p>
-            From 120 km to splashdown, a stainless-steel ship falls belly-first
-            through plasma at Mach 27. I simulated what that does to the hull:
-            <strong>heat soaking through the heat-shield tiles, the steel bending
-            and ringing, the tank pressure that keeps it round</strong>, through
-            the landing flip and the slam into the sea.
-          </p>
-          <p>
-            On top of the full finite-element simulation sits a
-            <strong>physics AI model</strong> that reproduces a whole flight's
-            temperatures and stresses in seconds, so designs, trajectories and
-            failure cases can be explored at the speed of a sweep.
-          </p>
+        <div class="brief">
+          <div>
+            <h4 class="brief__label">Project goal</h4>
+            <p>Find out what atmospheric re-entry does to a Starship-class ship. It falls belly-first through plasma at Mach 27, then flips, lands and hits the sea. <strong>How hot does the hull get, how does it bend, and what breaks first?</strong></p>
+            <p>Then make the answer fast enough to compare many designs and failure cases.</p>
+          </div>
+          <div>
+            <h4 class="brief__label">What I did</h4>
+            <ul>
+              <li>Simulated the whole flight, from 120 km to splashdown</li>
+              <li>Built the finite-element model of the heat shield and steel hull</li>
+              <li>Built a <strong>physics AI model</strong> that reproduces a flight in seconds</li>
+              <li>Tested tile thickness, a lost tile, tank pressure and the splashdown slam</li>
+              <li>Checked every piece of the physics against exact textbook solutions</li>
+            </ul>
+          </div>
         </div>
         <div class="research__tech m2__tags">
           <span>Re-entry heating</span><span>Thermal protection</span><span>Thermomechanics</span><span>Structural dynamics</span><span>Buckling</span><span>Plasticity</span><span>Physics AI</span>
@@ -464,14 +478,6 @@
       </div>
     </div>
 
-    <h3 class="m2__subhead">The physics</h3>
-    <dl class="m2__rows">
-      <div><dt>Trajectory &amp; heating</dt><dd>Deorbit to splashdown through a standard atmosphere, flown belly-first at 60° angle of attack, with the plasma heating it brings to every point of the ship.</dd></div>
-      <div><dt>Heat</dt><dd>Heat through tiles and 4 mm steel, radiation to space, cryogenic propellant cooling the tank wall from inside, seawater after splashdown.</dd></div>
-      <div><dt>Structure</dt><dd>Dynamic, coupled response of the hull: bowing, ringing, tank pressure, the flip and landing burn, the water slam, buckling and permanent plastic damage.</dd></div>
-    </dl>
-    <p class="m2__chain-note">Steel properties change from cryogenic temperatures to 1500 K, and every piece of the physics is checked against exact textbook solutions before it is trusted.</p>
-
     <h3 class="m2__subhead">What the simulations showed</h3>
     <div class="rk__rows">
       <article class="rk__row">
@@ -508,6 +514,16 @@
       </article>
     </div>
 
+    <details class="more">
+    <summary>Technical details</summary>
+    <h3 class="m2__subhead">The physics</h3>
+    <dl class="m2__rows">
+      <div><dt>Trajectory &amp; heating</dt><dd>Deorbit to splashdown through a standard atmosphere, flown belly-first at 60° angle of attack, with the plasma heating it brings to every point of the ship.</dd></div>
+      <div><dt>Heat</dt><dd>Heat through tiles and 4 mm steel, radiation to space, cryogenic propellant cooling the tank wall from inside, seawater after splashdown.</dd></div>
+      <div><dt>Structure</dt><dd>Dynamic, coupled response of the hull: bowing, ringing, tank pressure, the flip and landing burn, the water slam, buckling and permanent plastic damage.</dd></div>
+    </dl>
+    <p class="m2__chain-note">Steel properties change from cryogenic temperatures to 1500 K, and every piece of the physics is checked against exact textbook solutions before it is trusted.</p>
+
     <h3 class="m2__subhead">Model capability</h3>
     <div class="m2__sheet">
       <div class="m2__sheet-head"><span>Spec sheet</span></div>
@@ -520,6 +536,7 @@
         <div><dt>Physics AI</dt><dd>A whole flight in 4–10 s against ~100 s for finite elements on the same laptop; 98%+ temperature and 90%+ stress accuracy across seven hull designs</dd></div>
       </dl>
     </div>
+    </details>
 
     <div class="publication m2__note">
       <div class="publication__label">A note on this project</div>
@@ -528,7 +545,9 @@
         affiliated with or endorsed by SpaceX</strong>. No flight telemetry is
         public, so the trajectory, heating, tile layout and ship geometry are
         reconstructions from public information with every assumption stated.
-        This page shows what the model does, not how it works.
+        How the physics AI works is
+        not explained here, because it is <strong>proprietary technology of my
+        startup, M2Physics</strong>.
       </p>
     </div>
   </section>
@@ -542,18 +561,22 @@
     <div class="m2__lead rk__lead">
       <div class="m2__pitch">
         <h3 class="m2__headline">A turbofan, from CAD to flow simulation.</h3>
-        <div class="m2__body">
-          <p>
-            I designed a complete geared turbofan in Onshape: <strong>fan and
-            planetary gearbox, nine-stage high-pressure compressor, annular
-            combustor, five turbine stages</strong>, accessory gearbox and nacelle.
-          </p>
-          <p>
-            I worked through the design with hand calculations, then took it
-            further with my own code: a <strong>3D Navier–Stokes solver</strong> to
-            check the flow between the compressor blades, and an
-            <strong>optimiser</strong> to search for a better engine.
-          </p>
+        <div class="brief">
+          <div>
+            <h4 class="brief__label">Project goal</h4>
+            <p>Design a complete geared turbofan engine from scratch, then find out <strong>how well it would perform and what to improve</strong>.</p>
+            <p>A geared turbofan puts a gearbox between the fan and the turbine, so each can turn at its own best speed.</p>
+          </div>
+          <div>
+            <h4 class="brief__label">What I did</h4>
+            <ul>
+              <li>Modelled and assembled all 1,426 parts in Onshape</li>
+              <li>Sized and checked the design with hand calculations</li>
+              <li>Wrote a <strong>3D Navier–Stokes solver</strong> to study the flow between compressor blades</li>
+              <li>Wrote an <strong>optimiser</strong> that evaluated 300+ engine designs</li>
+              <li>Animated the engine in Blender</li>
+            </ul>
+          </div>
         </div>
         <div class="research__tech m2__tags">
           <span>Onshape</span><span>Hand calculations</span><span>Navier–Stokes</span><span>Reduced-order modelling</span><span>Design optimisation</span><span>Blender</span>
@@ -605,13 +628,11 @@
     </div>
     <p class="m2__chain-note">The CAD model <mark class="tf__mark">was not created using AI, scripts, code or macros.</mark> The entire assembly and every part are fully parametric and can be edited manually.</p>
 
-    <h3 class="m2__subhead">How it was designed</h3>
+    <h3 class="m2__subhead">What I found</h3>
     <dl class="m2__rows">
-      <div><dt>CAD</dt><dd>Every part modelled and assembled in Onshape, from the fan blades and planetary gears to the twenty fuel nozzles.</dd></div>
-      <div><dt>Hand calculations</dt><dd>First-pass sizing and checks of the design, done by hand before any simulation.</dd></div>
-      <div><dt>Flow simulation</dt><dd>My 3D Navier–Stokes solver, run on one compressor blade passage as a simplified laminar case. Fourteen full solutions feed a reduced-order model that answers in about a millisecond.</dd></div>
-      <div><dt>Optimisation</dt><dd>A separate whole-engine model of the thermodynamic cycle, blade rows and stresses, searched over 17 parameters. The best design found uses 1.8% less fuel per unit of thrust and is an estimated 5% lighter in the model, but it does not meet every stress and blade-loading limit yet. That is the next design problem.</dd></div>
-      <div><dt>Animation</dt><dd>Assembly, cutaway and airflow scenes built and rendered in Blender.</dd></div>
+      <div><dt>Flow between the blades</dt><dd>I ran the flow solver on one compressor blade passage, as a simplified laminar case. From 14 full solutions I built a fast model that predicts the exit flow angle in about a millisecond.</dd></div>
+      <div><dt>A better design</dt><dd>In a separate whole-engine model, the best design found uses 1.8% less fuel per unit of thrust and is an estimated 5% lighter.</dd></div>
+      <div><dt>What comes next</dt><dd>That design does not meet every stress and blade-loading limit yet. Solving that is the next step.</dd></div>
     </dl>
   </section>
 
@@ -629,13 +650,10 @@
         <div class="research__content">
           <h3 class="research__title">Physics-Informed Neural Networks for Hyperelastic Mechanics</h3>
           <p class="research__org">Yale Engineering MechanoBiology Lab, Undergraduate Researcher</p>
-          <p class="research__body">
-            Developing a JAX-based dual-network architecture that couples displacement
-            prediction with a learned energy function. Uses automatic differentiation
-            to enforce governing PDEs as soft constraints, achieving 95% accuracy
-            relative to finite element solutions on benchmark deformation problems.
-            GPU-accelerated training reduced iteration time on L4 / A100 hardware.
-          </p>
+          <dl class="brief__card">
+            <div><dt>Goal</dt><dd>Predict how soft, stretchy materials deform without running a full finite-element simulation each time.</dd></div>
+            <div><dt>What I did</dt><dd>Developing a pair of neural networks in JAX, one for the deformation and one for the material’s energy, trained to obey the governing equations. They reach 95% accuracy against finite-element solutions on benchmark problems.</dd></div>
+          </dl>
           <div class="research__tech">
             <span>JAX</span><span>PyTorch</span><span>CUDA</span><span>CFD</span><span>PINNs</span><span>Neo-Hookean</span>
           </div>
@@ -649,13 +667,10 @@
         <div class="research__content">
           <h3 class="research__title">ML-Driven Alloy Design under Sparse Experimental Data</h3>
           <p class="research__org">Oak Ridge National Laboratory, Research Intern</p>
-          <p class="research__body">
-            Built ML surrogate models (96% predictive accuracy) integrated with
-            Bayesian Optimization to navigate high-dimensional alloy design spaces.
-            Combined surrogate inference with acquisition functions to efficiently
-            explore noisy datasets near global optima. Validated physical
-            interpretability through feature-response correlation analysis.
-          </p>
+          <dl class="brief__card">
+            <div><dt>Goal</dt><dd>Find better aluminium alloys from limited, noisy lab data.</dd></div>
+            <div><dt>What I did</dt><dd>Built machine-learning models (96% predictive accuracy) and paired them with Bayesian optimisation to search for the best designs, then checked that the trends made physical sense.</dd></div>
+          </dl>
           <div class="research__tech">
             <span>Python</span><span>Bayesian Optimization</span><span>Random Forest</span><span>Materials</span>
           </div>
@@ -677,7 +692,7 @@
   <!-- PROJECTS -->
   <section class="section" id="projects">
     <div class="section__head">
-      <h2 class="section__title">Projects</h2>
+      <h2 class="section__title">More Projects</h2>
     </div>
 
     <article class="prow">
@@ -687,12 +702,10 @@
       <div class="prow__info">
         <h3 class="prow__title"><a href="projects/mars-rover.html">Mars Rover Life-Detection System</a></h3>
         <p class="prow__role">Lead Engineer, Yale Undergraduate Robotics</p>
-        <p class="prow__body">
-          Leading mechanism design and structural integration of a deployable
-          life-detection rover. Designed a 4-DoF robotic arm with a custom
-          forward/inverse kinematic simulator for path planning, and validated a
-          50N linear actuator deployment mechanism to a 2.0× safety factor via FEA.
-        </p>
+        <dl class="brief__card">
+          <div><dt>Goal</dt><dd>Build a rover that can collect soil and test it for signs of life.</dd></div>
+          <div><dt>What I did</dt><dd>Lead the mechanism design. Designed a 4-DoF arm with its own motion simulator, and a 50 N linear actuator validated by FEA to a 2.0× safety factor.</dd></div>
+        </dl>
         <div class="prow__tech">
           <span>SolidWorks</span><span>COMSOL</span><span>FEA</span><span>Python</span>
         </div>
@@ -707,12 +720,10 @@
       <div class="prow__info">
         <h3 class="prow__title"><a href="projects/prosthetics.html">Pediatric Prosthetic Limb</a></h3>
         <p class="prow__role">Team Lead, Yale AID</p>
-        <p class="prow__body">
-          Led a 7-member multidisciplinary team to deliver a custom passive
-          prosthetic limb to a pediatric patient. Secured $5,000+ in project
-          funding, performed root-cause analysis on pneumatic actuator failures,
-          and iterated 3D-printed silicone mold designs for reliability.
-        </p>
+        <dl class="brief__card">
+          <div><dt>Goal</dt><dd>Give a 5-year-old patient a light, durable arm they can use on their own.</dd></div>
+          <div><dt>What I did</dt><dd>Led a 7-person team from design to delivery, secured $5,000+ in funding, traced early pneumatic failures to their cause, and refined the 3D-printed silicone moulds.</dd></div>
+        </dl>
         <div class="prow__tech">
           <span>SolidWorks FEA</span><span>DFA</span><span>3D Printing</span>
         </div>
@@ -727,12 +738,10 @@
       <div class="prow__info">
         <h3 class="prow__title"><a href="projects/research.html">CFD-Trained PINN Pipeline</a></h3>
         <p class="prow__role">Research, Humphrey Lab</p>
-        <p class="prow__body">
-          Developed Python CFD simulations of flow around a cylinder, generating
-          ground-truth datasets used to train physics-informed neural networks.
-          Accelerated training via CUDA-based GPU kernels on NVIDIA L4 / A100,
-          enabling rapid iteration over large simulation datasets.
-        </p>
+        <dl class="brief__card">
+          <div><dt>Goal</dt><dd>Produce reliable flow data to train physics-informed neural networks.</dd></div>
+          <div><dt>What I did</dt><dd>Wrote Python CFD simulations of flow around a cylinder, and sped up network training with CUDA on NVIDIA L4 and A100 GPUs.</dd></div>
+        </dl>
         <div class="prow__tech">
           <span>CFD</span><span>JAX</span><span>CUDA</span><span>NumPy</span>
         </div>
@@ -747,11 +756,10 @@
       <div class="prow__info">
         <h3 class="prow__title"><a href="projects/spectrometer.html">Custom Spectrometer</a></h3>
         <p class="prow__role">Yale Robotics, Science Sub-team</p>
-        <p class="prow__body">
-          Designed and built a custom spectrometer from scratch using Fourier
-          decomposition of light wave data and image analysis. Integrated with
-          embedded sensor systems and custom sheet-metal extrusions.
-        </p>
+        <dl class="brief__card">
+          <div><dt>Goal</dt><dd>Test soil samples on board the rover, without lab equipment.</dd></div>
+          <div><dt>What I did</dt><dd>Designed and built the spectrometer from scratch, using image analysis and Fourier methods to read the light, and integrated it with the rover’s sensors.</dd></div>
+        </dl>
         <div class="prow__tech">
           <span>Image Analysis</span><span>Fourier Methods</span><span>Sheet Metal</span>
         </div>
@@ -766,12 +774,10 @@
       <div class="prow__info">
         <h3 class="prow__title"><a href="projects/ornl.html">Nuclear Material Handling Tooling</a></h3>
         <p class="prow__role">R&amp;D Intern, Oak Ridge National Lab</p>
-        <p class="prow__body">
-          Designed and fabricated 3D-printed tooling for graphite handling using
-          Design for Manufacturing principles, reducing process cycle time by
-          66% (12+ hr → 4 hr). Performed structural characterization on 100+
-          aluminum alloy samples.
-        </p>
+        <dl class="brief__card">
+          <div><dt>Goal</dt><dd>Make a slow, manual graphite-handling process faster and safer.</dd></div>
+          <div><dt>What I did</dt><dd>Designed and 3D-printed new tooling that cut the cycle time by 66%, from 12+ hours to 4. Also characterised 100+ aluminium alloy samples.</dd></div>
+        </dl>
         <div class="prow__tech">
           <span>DFM</span><span>3D Printing</span><span>Materials Testing</span>
         </div>
@@ -786,11 +792,10 @@
       <div class="prow__info">
         <h3 class="prow__title"><a href="projects/research.html">Constitutive Equation Discovery</a></h3>
         <p class="prow__role">Research, Humphrey Lab</p>
-        <p class="prow__body">
-          Architected a deep learning model in JAX/PyTorch to automate constitutive
-          equation discovery for elastomers. Achieved ±90% prediction accuracy on
-          Neo-Hookean non-linear elasticity vs. COMSOL finite element solutions.
-        </p>
+        <dl class="brief__card">
+          <div><dt>Goal</dt><dd>Learn the equation that describes how a rubber-like material behaves, directly from data.</dd></div>
+          <div><dt>What I did</dt><dd>Built the deep-learning model in JAX and PyTorch, and compared it with COMSOL finite-element solutions. Reached ±90% prediction accuracy.</dd></div>
+        </dl>
         <div class="prow__tech">
           <span>PyTorch</span><span>JAX</span><span>Auto-diff</span>
         </div>
@@ -805,13 +810,25 @@
       <h2 class="section__title">Gallery</h2>
     </div>
 
-    <p class="gallery__hint">Builds, prototypes and lab work.</p>
+    <p class="gallery__hint">Simulations, builds and lab work.</p>
   </section>
 
   <!-- Horizontal-scroll-on-vertical-scroll carousel -->
   <section class="hscroll" aria-label="Project gallery carousel">
     <div class="hscroll__sticky">
       <div class="hscroll__track" id="hscrollTrack">
+        <figure class="hscroll__slide">
+          <img src="img/m2physics-package.jpg" alt="3-D sketch of a two-die chip package on a circuit board, coloured by temperature" loading="lazy" />
+          <figcaption>M2Physics: heat in a chip package (sketch)</figcaption>
+        </figure>
+        <figure class="hscroll__slide">
+          <img src="img/rocket-reentry.jpg" alt="Simulated Starship-class ship glowing with heat during re-entry, with airflow streaks" loading="lazy" />
+          <figcaption>Rocket re-entry, near peak heating</figcaption>
+        </figure>
+        <figure class="hscroll__slide">
+          <img src="img/turbofan-cutaway.jpg" alt="Cutaway render of the turbofan engine with airflow and a lit combustor" loading="lazy" />
+          <figcaption>Geared turbofan, cutaway</figcaption>
+        </figure>
         <figure class="hscroll__slide">
           <img src="img/rover-deployment.jpg" alt="Rover chassis assembly" loading="lazy" />
           <figcaption>Rover chassis assembly, 2025</figcaption>
@@ -835,6 +852,10 @@
         <figure class="hscroll__slide">
           <img src="img/flow-CFD.jpg" alt="Simulating flow around a cylinder" loading="lazy" />
           <figcaption>Simulating flow around a cylinder</figcaption>
+        </figure>
+        <figure class="hscroll__slide">
+          <img src="img/pinn-results.jpg" alt="Neural network material predictions compared with finite-element results" loading="lazy" />
+          <figcaption>Constitutive equation discovery</figcaption>
         </figure>
       </div>
 
