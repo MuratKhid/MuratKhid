@@ -1737,3 +1737,48 @@
 
   refresh();
 })();
+
+/* ── Turbofan film: start buffering shortly before it scrolls into view ──── */
+(function() {
+  const film = document.querySelector('.tf__video');
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (!film || saveData || !('IntersectionObserver' in window)) return;
+
+  const obs = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    film.preload = 'auto';
+    obs.disconnect();
+  }, { rootMargin: '1000px 0px' });
+  obs.observe(film);
+})();
+
+/* Turbofan film: if the connection drops, reload it and resume at the same point */
+(function() {
+  const film = document.querySelector('.tf__video');
+  if (!film) return;
+
+  const WAIT = 6000, MAX_TRIES = 8;
+  let last = 0, tries = 0, resume = null;
+  const alive = () => { last = performance.now(); };
+
+  film.addEventListener('progress', alive);
+  film.addEventListener('seeking', alive);
+  film.addEventListener('play', () => { alive(); tries = 0; });
+  // a frame is ready again: the film has recovered
+  film.addEventListener('canplay', () => { alive(); tries = 0; resume = null; });
+  film.addEventListener('loadedmetadata', () => {
+    if (!resume) return;
+    film.currentTime = resume.time;
+    if (resume.playing) film.play().catch(() => {});
+  });
+
+  setInterval(() => {
+    const wanted = resume || film.seeking || !film.paused;
+    const stuck = film.error || film.networkState === film.NETWORK_NO_SOURCE || film.readyState < 3;
+    if (!wanted || !stuck || tries >= MAX_TRIES || performance.now() - last < WAIT) return;
+    resume = resume || { time: film.currentTime, playing: !film.paused };
+    tries++;
+    alive();
+    film.load();
+  }, 1000);
+})();
