@@ -53,10 +53,13 @@
     // pick the visible section nearest the top of the viewport
     const visible = entries.filter(e => e.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-    if (visible.length) setActive(visible[0].target.id);
+    if (visible.length) setActive(visible[0].target.id || 'gallery');
   }, { rootMargin: '-20% 0px -55% 0px' });
 
   sections.forEach(s => obs.observe(s));
+  // the carousel sits outside #gallery but belongs to it
+  const carousel = document.querySelector('.hscroll');
+  if (carousel && byId.gallery) obs.observe(carousel);
 })();
 
 /* ── Hero: flow past a cylinder — the cylinder is the cursor ──────────────
@@ -1681,19 +1684,14 @@
   let maxX = 0;
   let ticking = false;
 
-  function getCurrentX() {
-    const t = track.style.transform || '';
-    const m = t.match(/translate3d\(\s*(-?\d+(?:\.\d+)?)/);
-    return m ? -parseFloat(m[1]) : 0;
-  }
-
   function measure() {
     const lastSlide = track.lastElementChild;
     if (!lastSlide) { maxX = 0; return; }
     const trackRect = track.getBoundingClientRect();
     const lastRect = lastSlide.getBoundingClientRect();
-    const currentX = getCurrentX();
-    const contentEnd = (lastRect.right - trackRect.left) + currentX;
+    // Both rects move together, so the transform cancels out. The section's own
+    // left edge accounts for the navigation rail on desktop.
+    const contentEnd = section.getBoundingClientRect().left + (lastRect.right - trackRect.left);
     const trailingPad = parseFloat(getComputedStyle(track).paddingRight || 0);
     maxX = contentEnd - window.innerWidth + trailingPad;
     if (maxX < 0) maxX = 0;
