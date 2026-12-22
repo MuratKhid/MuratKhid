@@ -36,11 +36,14 @@
     <a href="../" class="rail__brand">Murat<br />Khidoyatov</a>
     <nav class="rail__nav" aria-label="Sections">
       <a class="rail__link" href="../#about">About</a>
+      <span class="rail__group">Projects</span>
       <a class="rail__link" href="../#m2physics">M2Physics</a>
       <a class="rail__link" href="../#rocket">Rocket Design</a>
-      <a class="rail__link" href="../coursework.html">Coursework</a>
+      <a class="rail__link" href="../#turbofan">Turbofan Engine</a>
       <a class="rail__link" href="../#research">Research</a>
-      <a class="rail__link" href="../#projects">Projects</a>
+      <a class="rail__link" href="../#projects">More Projects</a>
+      <span class="rail__group is-gap" aria-hidden="true"></span>
+      <a class="rail__link" href="../coursework.html">Coursework</a>
       <a class="rail__link" href="../#gallery">Gallery</a>
       <a class="rail__link" href="../#resume">Résumé</a>
     </nav>
@@ -64,11 +67,14 @@
   <!-- Mobile menu -->
   <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <a href="../#about">About</a>
+    <span class="mobile-menu__group">Projects</span>
     <a href="../#m2physics">M2Physics</a>
     <a href="../#rocket">Rocket Design</a>
-    <a href="../coursework.html">Coursework</a>
+    <a href="../#turbofan">Turbofan Engine</a>
     <a href="../#research">Research</a>
-    <a href="../#projects">Projects</a>
+    <a href="../#projects">More Projects</a>
+    <span class="mobile-menu__group is-gap" aria-hidden="true"></span>
+    <a href="../coursework.html">Coursework</a>
     <a href="../#gallery">Gallery</a>
     <a href="../#resume">Résumé</a>
   </nav>
@@ -88,6 +94,21 @@
       <span>COMSOL</span>
       <span>ABAQUS</span>
       <span>NumPy</span>
+    </div>
+
+    <div class="brief">
+      <div>
+        <h2 class="brief__label">Project goal</h2>
+        <p>Replace slow COMSOL and ABAQUS simulations with neural networks that follow the laws of physics, for both fluids and soft materials.</p>
+      </div>
+      <div>
+        <h2 class="brief__label">What I did</h2>
+        <ul>
+          <li>Wrote the flow simulations that provide the training data</li>
+          <li>Built a two-network model that predicts deformation and learns the material’s energy function</li>
+          <li>Compared the predictions with finite-element results</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -150,7 +171,7 @@
             and parameter sweeps that would be prohibitively slow on CPU.
           </p>
 
-          <p class="proj-bullets__label">what I did</p>
+          <p class="proj-bullets__label">In detail</p>
           <ul class="proj-bullets">
             <li>Built a Python CFD simulation of viscous flow around a cylinder to generate labeled training datasets</li>
             <li>Implemented physics-based loss terms enforcing the Navier-Stokes equations via automatic differentiation</li>
@@ -180,7 +201,7 @@
             problems. This work is the basis of a paper currently pending submission.
           </p>
 
-          <p class="proj-bullets__label">what I did</p>
+          <p class="proj-bullets__label">In detail</p>
           <ul class="proj-bullets">
             <li>Architected a dual-network system: one network for displacement fields, one for the learned energy function</li>
             <li>Implemented physics-based loss functions enforcing equilibrium equations and material frame indifference</li>
@@ -221,7 +242,7 @@
         </div>
 
         <div class="proj-sidebar__card">
-          <h4>Other Projects</h4>
+          <h4>More Projects</h4>
           <a href="mars-rover.html" class="proj-other-link">
             <span>Mars Rover System</span>
           </a>

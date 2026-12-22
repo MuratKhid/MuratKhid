@@ -36,11 +36,14 @@
     <a href="../" class="rail__brand">Murat<br />Khidoyatov</a>
     <nav class="rail__nav" aria-label="Sections">
       <a class="rail__link" href="../#about">About</a>
+      <span class="rail__group">Projects</span>
       <a class="rail__link" href="../#m2physics">M2Physics</a>
       <a class="rail__link" href="../#rocket">Rocket Design</a>
-      <a class="rail__link" href="../coursework.html">Coursework</a>
+      <a class="rail__link" href="../#turbofan">Turbofan Engine</a>
       <a class="rail__link" href="../#research">Research</a>
-      <a class="rail__link" href="../#projects">Projects</a>
+      <a class="rail__link" href="../#projects">More Projects</a>
+      <span class="rail__group is-gap" aria-hidden="true"></span>
+      <a class="rail__link" href="../coursework.html">Coursework</a>
       <a class="rail__link" href="../#gallery">Gallery</a>
       <a class="rail__link" href="../#resume">Résumé</a>
     </nav>
@@ -64,11 +67,14 @@
   <!-- Mobile menu -->
   <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <a href="../#about">About</a>
+    <span class="mobile-menu__group">Projects</span>
     <a href="../#m2physics">M2Physics</a>
     <a href="../#rocket">Rocket Design</a>
-    <a href="../coursework.html">Coursework</a>
+    <a href="../#turbofan">Turbofan Engine</a>
     <a href="../#research">Research</a>
-    <a href="../#projects">Projects</a>
+    <a href="../#projects">More Projects</a>
+    <span class="mobile-menu__group is-gap" aria-hidden="true"></span>
+    <a href="../coursework.html">Coursework</a>
     <a href="../#gallery">Gallery</a>
     <a href="../#resume">Résumé</a>
   </nav>
@@ -86,6 +92,21 @@
       <span>Kinematics</span>
       <span>3D Printing</span>
       <span>Mechanism Design</span>
+    </div>
+
+    <div class="brief">
+      <div>
+        <h2 class="brief__label">Project goal</h2>
+        <p>Build a rover that can collect soil samples and test them for signs of life, within a student team’s budget.</p>
+      </div>
+      <div>
+        <h2 class="brief__label">What I did</h2>
+        <ul>
+          <li>Designed the linear actuators that raise, lower and position the instruments</li>
+          <li>Wrote the simulator used to check the 4-DoF arm before building it</li>
+          <li>Reused chassis and 3D-printer parts to keep costs down</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -139,7 +160,7 @@
             it fast to swap hardware between testing iterations and competition runs.
           </p>
 
-          <p class="proj-bullets__label">what I did</p>
+          <p class="proj-bullets__label">In detail</p>
           <ul class="proj-bullets">
             <li>Designed the full actuator geometry for two vertical lift units and one horizontal linear stage</li>
             <li>Reused T-slot extrusions and 3D-printer lead screws to keep costs within team budget</li>
@@ -168,7 +189,7 @@
             operation before competition.
           </p>
 
-          <p class="proj-bullets__label">what I did</p>
+          <p class="proj-bullets__label">In detail</p>
           <ul class="proj-bullets">
             <li>Built the full forward kinematics chain using Denavit–Hartenberg transformation matrices</li>
             <li>Implemented an inverse kinematics solver to compute joint angles from arbitrary target poses</li>
@@ -194,7 +215,7 @@
         </div>
 
         <div class="proj-sidebar__card">
-          <h4>Other Projects</h4>
+          <h4>More Projects</h4>
           <a href="prosthetics.html" class="proj-other-link">
             <span>Pediatric Prosthetic Limb</span>
           </a>
