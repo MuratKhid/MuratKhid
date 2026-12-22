@@ -1751,7 +1751,7 @@ a.hl:hover { color: var(--accent); }
   border-bottom: 1px solid var(--border);
 }
 
-.m2__fig-head span:last-child { color: var(--text-muted); }
+.m2__fig-head span:last-child:not(:first-child) { color: var(--text-muted); }
 
 .m2__plot {
   position: relative;
@@ -2402,7 +2402,7 @@ a.hl:hover { color: var(--accent); }
   font-size: 13px;
   font-weight: 600;
 }
-.m2__fig-head span:last-child, .m2__sheet-head span:last-child { font-weight: 400; }
+.m2__fig-head span:last-child:not(:first-child), .m2__sheet-head span:last-child { font-weight: 400; }
 .proj-bullets__label { font-size: 14px; font-weight: 600; color: var(--text); }
 .framework-viz__label, .arm-demo__label { font-size: 13px; color: var(--text-dim); }
 .hero__fig { font-size: 12.5px; line-height: 1.5; max-width: 34ch; }
@@ -2466,3 +2466,27 @@ a.hl:hover { color: var(--accent); }
 .proj-hero__role { font-size: 15px; color: var(--text-dim); }
 
 .resume__grid--one { grid-template-columns: minmax(0, 560px); }
+
+/* turbofan section: film and CAD views */
+.tf__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #11181d; }
+
+/* column widths follow the image ratios, so both views share one height */
+.tf__cad {
+  display: grid;
+  grid-template-columns: 1fr 1.865fr;
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+.tf__mark {
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--text);
+  font-weight: 500;
+  padding: 0.08em 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.tf__cad img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 760px) {
+  .tf__cad { grid-template-columns: 1fr; }
+}
