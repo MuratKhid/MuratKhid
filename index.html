@@ -103,6 +103,7 @@
       <a class="rail__link" href="#about">About</a>
       <a class="rail__link" href="#m2physics">M2Physics</a>
       <a class="rail__link" href="#rocket">Rocket Design</a>
+      <a class="rail__link" href="#turbofan">Turbofan Engine</a>
       <a class="rail__link" href="coursework.html">Coursework</a>
       <a class="rail__link" href="#research">Research</a>
       <a class="rail__link" href="#projects">Projects</a>
@@ -131,6 +132,7 @@
     <a href="#about">About</a>
     <a href="#m2physics">M2Physics</a>
     <a href="#rocket">Rocket Design</a>
+    <a href="#turbofan">Turbofan Engine</a>
     <a href="coursework.html">Coursework</a>
     <a href="#research">Research</a>
     <a href="#projects">Projects</a>
@@ -529,6 +531,88 @@
         This page shows what the model does, not how it works.
       </p>
     </div>
+  </section>
+
+  <!-- GEARED TURBOFAN -->
+  <section class="section" id="turbofan">
+    <div class="section__head">
+      <h2 class="section__title">Geared Turbofan Engine</h2>
+    </div>
+
+    <div class="m2__lead rk__lead">
+      <div class="m2__pitch">
+        <h3 class="m2__headline">A turbofan, from CAD to flow simulation.</h3>
+        <div class="m2__body">
+          <p>
+            I designed a complete geared turbofan in Onshape: <strong>fan and
+            planetary gearbox, nine-stage high-pressure compressor, annular
+            combustor, five turbine stages</strong>, accessory gearbox and nacelle.
+          </p>
+          <p>
+            I worked through the design with hand calculations, then took it
+            further with my own code: a <strong>3D Navier–Stokes solver</strong> to
+            check the flow between the compressor blades, and an
+            <strong>optimiser</strong> to search for a better engine.
+          </p>
+        </div>
+        <div class="research__tech m2__tags">
+          <span>Onshape</span><span>Hand calculations</span><span>Navier–Stokes</span><span>Reduced-order modelling</span><span>Design optimisation</span><span>Blender</span>
+        </div>
+      </div>
+
+      <figure class="m2__fig">
+        <div class="m2__fig-head"><span>The engine, assembled and running</span></div>
+        <video class="tf__video" controls playsinline preload="metadata" poster="turbofan/film-poster.jpg" width="1920" height="1080" aria-label="Narrated, captioned animation of the turbofan: assembly, cutaway with airflow, combustor, blade-passage flow simulation and design optimisation results.">
+          <source src="turbofan/turbofan-film-720.mp4" type="video/mp4" media="(max-width: 760px)" />
+          <source src="turbofan/turbofan-film.mp4" type="video/mp4" />
+          <a href="turbofan/turbofan-film.mp4">Watch the turbofan film</a>
+        </video>
+        <figcaption>
+          Animated in Blender from the Onshape model.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="stats__grid m2__stats">
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num">1,426</span></span>
+        <span class="stat__label">Individual parts in the Onshape assembly</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num">3</span><span class="stat__unit">:1</span></span>
+        <span class="stat__label">Planetary gearbox, so the fan turns at a third of the low-pressure turbine's speed</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num">~1</span><span class="stat__unit">ms</span></span>
+        <span class="stat__label">To predict a blade passage's exit flow angle, instead of minutes for the full solve</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span class="stat__num">300</span><span class="stat__unit">+</span></span>
+        <span class="stat__label">Engine designs evaluated by the optimiser</span>
+      </div>
+    </div>
+
+    <h3 class="m2__subhead">The CAD model</h3>
+    <div class="tf__cad">
+      <figure class="m2__fig">
+        <img src="turbofan/cad-exterior.jpg" width="900" height="900" loading="lazy" alt="Onshape model of the complete turbofan seen from the front: nacelle, fan and spinner, with the accessory gearbox housing underneath." />
+        <figcaption>The full assembly in Onshape.</figcaption>
+      </figure>
+      <figure class="m2__fig">
+        <img src="turbofan/cad-section.jpg" width="1940" height="1040" loading="lazy" alt="Onshape section view through the engine: fan, booster, high-pressure compressor, combustor, turbines and exhaust cone inside the nacelle." />
+        <figcaption>Section view: fan, compressors, combustor and turbines, left to right.</figcaption>
+      </figure>
+    </div>
+    <p class="m2__chain-note">The CAD model <mark class="tf__mark">was not created using AI, scripts, code or macros.</mark> The entire assembly and every part are fully parametric and can be edited manually.</p>
+
+    <h3 class="m2__subhead">How it was designed</h3>
+    <dl class="m2__rows">
+      <div><dt>CAD</dt><dd>Every part modelled and assembled in Onshape, from the fan blades and planetary gears to the twenty fuel nozzles.</dd></div>
+      <div><dt>Hand calculations</dt><dd>First-pass sizing and checks of the design, done by hand before any simulation.</dd></div>
+      <div><dt>Flow simulation</dt><dd>My 3D Navier–Stokes solver, run on one compressor blade passage as a simplified laminar case. Fourteen full solutions feed a reduced-order model that answers in about a millisecond.</dd></div>
+      <div><dt>Optimisation</dt><dd>A separate whole-engine model of the thermodynamic cycle, blade rows and stresses, searched over 17 parameters. The best design found uses 1.8% less fuel per unit of thrust and is an estimated 5% lighter in the model, but it does not meet every stress and blade-loading limit yet. That is the next design problem.</dd></div>
+      <div><dt>Animation</dt><dd>Assembly, cutaway and airflow scenes built and rendered in Blender.</dd></div>
+    </dl>
   </section>
 
   <!-- RESEARCH & PUBLICATIONS -->
