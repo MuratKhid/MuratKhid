@@ -1,8 +1,8 @@
 # Murat Khidoyatov
 
-> Portfolio of Murat Khidoyatov — mechanical engineer and computational researcher at Yale University ('27), working at the intersection of physics-based modeling, machine learning, and hardware design.
+> Portfolio of Murat Khidoyatov — mechanical engineering senior at Yale University ('27), interested in computational and theoretical mechanics and in applying physics AI to manufacturing and engineering.
 
-Murat is an undergraduate at Yale University studying mechanical engineering. He develops physics-informed neural networks for hyperelastic materials in the Humphrey MechanoBiology Lab, leads mechanism design for the Yale Undergraduate Robotics Mars rover life-detection system, and led a Yale AID team that delivered a custom pediatric prosthetic limb. He previously interned at Oak Ridge National Laboratory, building an ML + Bayesian Optimization pipeline (96% accuracy) for aluminum alloy design. The site contains an interactive portfolio (including a live CFD hero animation and a 4-DoF arm simulator), five project pages, a gallery, and a downloadable resume.
+Murat is a senior at Yale University studying mechanical engineering, and co-founder of M2Physics. He develops physics-informed neural networks for hyperelastic materials in the Humphrey MechanoBiology Lab, leads mechanism design for the Yale Undergraduate Robotics Mars rover life-detection system, and led a Yale AID team that delivered a custom pediatric prosthetic limb. He previously interned at Oak Ridge National Laboratory, building an ML + Bayesian Optimization pipeline (96% accuracy) for aluminum alloy design. The site contains an interactive portfolio (including a live CFD hero animation and a 4-DoF arm simulator), five project pages, a gallery, and a downloadable resume.
 
 ## Pages
 
